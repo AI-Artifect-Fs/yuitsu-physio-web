@@ -1,7 +1,11 @@
 import { motion } from 'framer-motion'
 import { Newspaper, Play, ArrowUpRight, Camera } from 'lucide-react'
 import type { Lang } from '../data/content'
-import { MEDIA_INTERVIEWS, EVENT_PHOTO_HIGHLIGHTS } from '../data/events'
+import {
+  MEDIA_INTERVIEWS,
+  EVENT_PHOTO_HIGHLIGHTS,
+  splitFeaturedAndArchiveMedia,
+} from '../data/events'
 import {
   APPLE_EASE,
   MaskedReveal,
@@ -24,6 +28,7 @@ const SECTION_COPY = {
     interviewsSub: '點擊卡片將直接開啟相關專訪報道、影片或官方 Instagram 精選分享。',
     articleBadge: '媒體報道',
     videoBadge: '專題影片',
+    archiveTitle: '更多已收錄專訪及影片紀錄',
     photosEyebrow: 'EVENT HIGHLIGHTS · 活動相片',
     photosTitle: '活動花絮（相片）',
     photosSub: '橫向自動滑動相片紀實（滑鼠移上可暫停瀏覽），精選港隊隨隊醫療與各大運動賽事現場紀錄。',
@@ -39,6 +44,7 @@ const SECTION_COPY = {
     interviewsSub: 'Click any card to open the featured publication, video, or official Instagram post directly.',
     articleBadge: 'Article',
     videoBadge: 'Video Feature',
+    archiveTitle: 'More Archived Features & Interviews',
     photosEyebrow: 'EVENT HIGHLIGHTS · PHOTO GALLERY',
     photosTitle: 'Event Highlights (Photos)',
     photosSub: 'Seamless horizontal auto-scrolling filmstrip (pauses on hover) showcasing team physiotherapy & matchday moments.',
@@ -48,6 +54,8 @@ const SECTION_COPY = {
 
 export function EventsSection({ lang }: EventsSectionProps) {
   const copy = SECTION_COPY[lang]
+  const { featured: featuredMedia, archive: archiveMedia } =
+    splitFeaturedAndArchiveMedia(MEDIA_INTERVIEWS)
   // Duplicate array once for seamless 0% -> -50% GPU marquee loop
   const marqueePhotos = [...EVENT_PHOTO_HIGHLIGHTS, ...EVENT_PHOTO_HIGHLIGHTS]
 
@@ -86,9 +94,9 @@ export function EventsSection({ lang }: EventsSectionProps) {
           </div>
         </div>
 
-        {/* 2 Side-by-Side External-Link Preview Cards (01 Article + 02 Video) */}
+        {/* Top 2 Featured Spotlight Cards (Latest Article + Latest Video) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-          {MEDIA_INTERVIEWS.map((item, idx) => {
+          {featuredMedia.map((item, idx) => {
             const isVideo = item.type === 'video'
             return (
               <motion.div
@@ -107,8 +115,8 @@ export function EventsSection({ lang }: EventsSectionProps) {
                     rel="noopener noreferrer"
                     className="flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FDBB41]"
                   >
-                    {/* Visual Header: Real cover image when supplied, or sleek numbered dark editorial frame */}
-                    <div className="relative h-56 sm:h-64 overflow-hidden bg-[#0B0B10] border-b border-white/[0.07]">
+                    {/* Visual Header: Auto-fetched cover image or sleek numbered dark editorial frame */}
+                    <div className="relative h-60 sm:h-68 overflow-hidden bg-[#0B0B10] border-b border-white/[0.07]">
                       {item.coverImage ? (
                         <>
                           <img
@@ -116,7 +124,7 @@ export function EventsSection({ lang }: EventsSectionProps) {
                             alt={item.title[lang]}
                             className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#121217] via-[#121217]/20 to-black/25" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#121217] via-[#121217]/20 to-black/30" />
                         </>
                       ) : (
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(253,187,65,0.14),transparent_58%),linear-gradient(155deg,#181820_0%,#0B0B10_100%)] flex flex-col items-center justify-center p-6">
@@ -165,10 +173,10 @@ export function EventsSection({ lang }: EventsSectionProps) {
                         <p className="text-[12.5px] font-medium text-[#C8C8D0] mb-2">
                           {item.outlet[lang]}
                         </p>
-                        <h4 className="text-[21px] sm:text-[23px] font-bold text-[#F5F5F7] leading-snug group-hover:text-[#FDBB41] transition-colors">
+                        <h4 className="text-[20px] sm:text-[22px] font-bold text-[#F5F5F7] leading-snug group-hover:text-[#FDBB41] transition-colors line-clamp-2">
                           {item.title[lang]}
                         </h4>
-                        <p className="mt-3.5 text-[14.5px] sm:text-[15px] text-[#E4E4E7] leading-relaxed">
+                        <p className="mt-3.5 text-[14.5px] sm:text-[15px] text-[#E4E4E7] leading-relaxed whitespace-pre-line line-clamp-4">
                           {item.summary[lang]}
                         </p>
                       </div>
@@ -186,6 +194,75 @@ export function EventsSection({ lang }: EventsSectionProps) {
             )
           })}
         </div>
+
+        {/* Archive Small Cards Grid (Rendered automatically when >2 items are published in Google Sheet) */}
+        {archiveMedia.length > 0 && (
+          <div id="media-archive-grid" className="mt-10 pt-8 border-t border-white/[0.06]">
+            <p className="font-mono-tech text-[11.5px] tracking-[0.14em] uppercase text-[#C8C8D0] mb-5">
+              {copy.archiveTitle}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {archiveMedia.map((item) => {
+                const isVideo = item.type === 'video'
+                return (
+                  <a
+                    key={item.id}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col rounded-2xl bg-[#111116] border border-white/[0.08] hover:border-[#FDBB41]/45 overflow-hidden transition-colors duration-300"
+                  >
+                    <div className="relative h-36 bg-[#0B0B10] overflow-hidden border-b border-white/[0.06]">
+                      {item.coverImage ? (
+                        <>
+                          <img
+                            src={item.coverImage}
+                            alt={item.title[lang]}
+                            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#111116]/90 via-transparent to-black/25" />
+                        </>
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-[radial-gradient(circle_at_80%_20%,rgba(253,187,65,0.1),transparent_60%)]">
+                          <span className="font-mono-tech text-[42px] font-bold text-white/[0.08]">
+                            {item.index}
+                          </span>
+                        </div>
+                      )}
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#09090D]/85 backdrop-blur-md border border-white/[0.12] text-[#F5F5F7] text-[10.5px] font-medium px-2.5 py-0.5">
+                          {isVideo ? (
+                            <Play className="w-2.5 h-2.5 text-[#FDBB41] fill-current" />
+                          ) : (
+                            <Newspaper className="w-2.5 h-2.5 text-[#FDBB41]" />
+                          )}
+                          <span>{isVideo ? copy.videoBadge : copy.articleBadge}</span>
+                        </span>
+                        <span className="font-mono-tech text-[10.5px] text-[#C8C8D0] bg-[#09090D]/80 rounded-full px-2.5 py-0.5">
+                          {item.date}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div>
+                        <p className="text-[11px] text-[#B8B8C2] mb-1 truncate">
+                          {item.outlet[lang]}
+                        </p>
+                        <h5 className="text-[15px] font-bold text-[#F5F5F7] group-hover:text-[#FDBB41] transition-colors line-clamp-2 leading-snug">
+                          {item.title[lang]}
+                        </h5>
+                      </div>
+                      <div className="flex items-center justify-between text-[12px] font-semibold text-[#FDBB41] pt-2 border-t border-white/[0.06]">
+                        <span>{item.ctaLabel[lang]}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </div>
+                    </div>
+                  </a>
+                )
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* SUB-BLOCK B: 活動花絮（相片橫向自動滑動 — 原版 Cinema Marquee） */}

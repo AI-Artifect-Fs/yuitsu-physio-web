@@ -1,5 +1,6 @@
 import type { Lang } from './content'
 import { IMAGES } from '../assets'
+import syncedMedia from './mediaSynced.json'
 
 export type MediaInterviewType = 'article' | 'video'
 
@@ -7,7 +8,7 @@ export interface MediaInterviewItem {
   id: string
   index: string
   type: MediaInterviewType
-  /** Optional cover photo URL / imported image; renders a sleek numbered dark-glass placeholder when omitted */
+  /** Optional cover photo URL / local cached path; renders a sleek numbered dark-glass placeholder when omitted */
   coverImage?: string
   /** External article or video URL opened in a new tab when the card is clicked */
   url: string
@@ -30,61 +31,47 @@ export interface EventPhotoHighlightItem {
 }
 
 /**
- * Editable data for "05 / 受邀訪問與活動花絮" — Sub-section A: 受邀訪問（報道 / 影片）.
- * Linked to the clinic's Instagram features provided by the user.
+ * Synced automatically from the Google Sheet collector (`scripts/sync-media-sheet.mjs`)
+ * into `src/data/mediaSynced.json`.
  */
-export const MEDIA_INTERVIEWS: MediaInterviewItem[] = [
-  {
-    id: 'interview-01',
-    index: '01',
-    type: 'article',
-    url: 'https://www.instagram.com/share/IBYe3xeZs',
-    outlet: {
-      zh: 'Instagram 精選 · 01',
-      en: 'Instagram Feature · 01',
-    },
-    date: 'IG · 01',
-    title: {
-      zh: '夕一物理治療精選分享 01',
-      en: 'Yuitsu Physiotherapy Feature 01',
-    },
-    summary: {
-      zh: '點擊卡片將直接前往夕一物理治療中心官方 Instagram 精選帖文／報道內容瀏覽詳情。',
-      en: 'Click this card to open the featured Yuitsu Physiotherapy Instagram post directly in a new tab.',
-    },
-    ctaLabel: {
-      zh: '前往 Instagram 查看',
-      en: 'View on Instagram',
-    },
-  },
-  {
-    id: 'interview-02',
-    index: '02',
-    type: 'video',
-    url: 'https://www.instagram.com/share/QL4fWZM4t',
-    outlet: {
-      zh: 'Instagram 影片 · 02',
-      en: 'Instagram Video · 02',
-    },
-    date: 'IG · 02',
-    title: {
-      zh: '夕一物理治療精選影片 02',
-      en: 'Yuitsu Physiotherapy Video Feature 02',
-    },
-    summary: {
-      zh: '點擊卡片將直接前往夕一物理治療中心官方 Instagram 短片／訪問實況觀看完整影片。',
-      en: 'Click this card to watch the featured Yuitsu Physiotherapy Instagram video directly in a new tab.',
-    },
-    ctaLabel: {
-      zh: '前往觀看 Instagram 影片',
-      en: 'Watch on Instagram',
-    },
-  },
-]
+export const MEDIA_INTERVIEWS: MediaInterviewItem[] =
+  syncedMedia as MediaInterviewItem[]
+
+/**
+ * Splits published media items into:
+ * - `featured`: Top 2 spotlight cards (latest article + latest video, or top 2 if one type is absent)
+ * - `archive`: All remaining published records displayed as compact small cards below
+ */
+export function splitFeaturedAndArchiveMedia(items: MediaInterviewItem[]): {
+  featured: MediaInterviewItem[]
+  archive: MediaInterviewItem[]
+} {
+  if (items.length <= 2) {
+    return { featured: items, archive: [] }
+  }
+
+  const latestArticle = items.find((i) => i.type === 'article')
+  const latestVideo = items.find((i) => i.type === 'video')
+
+  const featured: MediaInterviewItem[] = []
+  if (latestArticle) featured.push(latestArticle)
+  if (latestVideo && latestVideo.id !== latestArticle?.id) featured.push(latestVideo)
+
+  for (const item of items) {
+    if (featured.length >= 2) break
+    if (!featured.some((f) => f.id === item.id)) {
+      featured.push(item)
+    }
+  }
+
+  const featuredIds = new Set(featured.map((f) => f.id))
+  const archive = items.filter((item) => !featuredIds.has(item.id))
+
+  return { featured, archive }
+}
 
 /**
  * Editable data for "05 / 受邀訪問與活動花絮" — Sub-section B: 活動花絮（相片橫向自動滑動）.
- * Restored with the 5 field & team physiotherapy photos from the clinic PDF.
  */
 export const EVENT_PHOTO_HIGHLIGHTS: EventPhotoHighlightItem[] = [
   {
