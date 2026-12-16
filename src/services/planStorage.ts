@@ -7,12 +7,21 @@ const STORE_PDFS = 'pdfs'
 const SUPABASE_BUCKET = 'exercise-pdfs'
 const SUPABASE_TABLE = 'patient_exercise_plans'
 
-const SUPABASE_URL: string =
+const RAW_SUPABASE_URL: string =
   (typeof import.meta !== 'undefined' &&
     import.meta.env &&
     typeof import.meta.env.VITE_SUPABASE_URL === 'string' &&
-    import.meta.env.VITE_SUPABASE_URL.trim().replace(/\/+$/, '')) ||
+    import.meta.env.VITE_SUPABASE_URL.trim()) ||
   ''
+
+const SUPABASE_URL: string = (() => {
+  if (!RAW_SUPABASE_URL) return ''
+  try {
+    return new URL(RAW_SUPABASE_URL).origin
+  } catch {
+    return RAW_SUPABASE_URL.replace(/\/(rest|storage)\/v1.*$/i, '').replace(/\/+$/, '')
+  }
+})()
 
 const SUPABASE_ANON_KEY: string =
   (typeof import.meta !== 'undefined' &&
