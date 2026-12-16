@@ -54,11 +54,14 @@ export function generateRandomPatientCode(): string {
 }
 
 function supabaseHeaders(extra: Record<string, string> = {}): Record<string, string> {
-  return {
+  const headers: Record<string, string> = {
     apikey: SUPABASE_ANON_KEY,
-    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
     ...extra,
   }
+  if (SUPABASE_ANON_KEY.startsWith('eyJ')) {
+    headers.Authorization = `Bearer ${SUPABASE_ANON_KEY}`
+  }
+  return headers
 }
 
 function mapSupabaseRow(row: Record<string, unknown>): PatientExercisePlan {

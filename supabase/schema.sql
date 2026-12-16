@@ -25,6 +25,9 @@ create table if not exists public.patient_exercise_plans (
 -- Enable Row Level Security (codes are unguessable clinic-issued tokens like YT-7K92M)
 alter table public.patient_exercise_plans enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.patient_exercise_plans to anon, authenticated;
+
 drop policy if exists "Allow anon read plans" on public.patient_exercise_plans;
 create policy "Allow anon read plans"
   on public.patient_exercise_plans for select
