@@ -21,12 +21,12 @@ const SECTION_COPY = {
       '本部分劃分為「受邀訪問（報道／影片）」與「活動花絮（相片）」兩個區域，方便查閱外部媒體專訪連結及瀏覽診所各項活動實況。',
     interviewsEyebrow: 'MEDIA INTERVIEWS · 報道／影片',
     interviewsTitle: '受邀訪問（報道 / 影片）',
-    interviewsSub: '點擊卡片將直接開啟外部報道網站或影片平台，現以 01／02 建立預覽版位供日後更新。',
+    interviewsSub: '點擊卡片將直接開啟相關專訪報道、影片或官方 Instagram 精選分享。',
     articleBadge: '媒體報道',
     videoBadge: '專題影片',
     photosEyebrow: 'EVENT HIGHLIGHTS · 活動相片',
     photosTitle: '活動花絮（相片）',
-    photosSub: '橫向自動滑動相片紀實（滑鼠移上可暫停瀏覽），現以 01–05 佔位格預留，待後期換上活動相片。',
+    photosSub: '橫向自動滑動相片紀實（滑鼠移上可暫停瀏覽），精選港隊隨隊醫療與各大運動賽事現場紀錄。',
     photoSlotHint: '待換上活動相片',
   },
   en: {
@@ -36,12 +36,12 @@ const SECTION_COPY = {
       'Organized into two dedicated showcases—external Media Interviews (articles & videos) and a continuous Event Highlights photo filmstrip.',
     interviewsEyebrow: 'MEDIA INTERVIEWS · ARTICLES & VIDEOS',
     interviewsTitle: 'Media Interviews (Articles / Videos)',
-    interviewsSub: 'Click any card to open the external publication or video directly. Currently previewing slots 01 & 02.',
+    interviewsSub: 'Click any card to open the featured publication, video, or official Instagram post directly.',
     articleBadge: 'Article',
     videoBadge: 'Video Feature',
     photosEyebrow: 'EVENT HIGHLIGHTS · PHOTO GALLERY',
     photosTitle: 'Event Highlights (Photos)',
-    photosSub: 'Seamless horizontal auto-scrolling filmstrip (pauses on hover), pre-staged with 01–05 preview slots.',
+    photosSub: 'Seamless horizontal auto-scrolling filmstrip (pauses on hover) showcasing team physiotherapy & matchday moments.',
     photoSlotHint: 'Photo slot ready',
   },
 } as const
@@ -227,9 +227,9 @@ export function EventsSection({ lang }: EventsSectionProps) {
                     <img
                       src={shot.image}
                       alt={shot.caption[lang]}
-                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      className={`w-full h-full object-cover ${shot.focalClass ?? 'object-center'} transition-transform duration-700 ease-out group-hover:scale-105`}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#060608]/90 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#060608]/95 via-[#060608]/30 to-transparent" />
                   </>
                 ) : (
                   <div className="w-full h-full bg-[radial-gradient(circle_at_85%_18%,rgba(253,187,65,0.12),transparent_55%),linear-gradient(150deg,#16161D_0%,#0B0B10_100%)] flex flex-col justify-between p-6">

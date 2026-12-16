@@ -18,7 +18,6 @@ import {
   MessageCircle,
   Cloud,
   HardDrive,
-  Lock,
 } from 'lucide-react'
 import {
   CLINIC_WHATSAPP_NUMBER,
@@ -48,7 +47,6 @@ interface ExercisePortalModalProps {
 }
 
 type PortalView = 'gate' | 'patient' | 'therapist'
-type GateTab = 'patient' | 'staff'
 
 const THERAPIST_OPTIONS = [
   'Dennis Lo 盧浩鏘',
@@ -74,21 +72,13 @@ const PHASE_PRESETS = [
 const PORTAL_COPY = {
   zh: {
     eyebrow: 'YUITSU CLIENT PORTAL · 客戶動作清單',
-    gateTitle: '個人化復康動作清單 PDF 領取及管理',
-    tabPatient: '求診客人領取',
-    tabStaff: '治療師管理入口',
+    gateTitle: '個人化復康動作清單 PDF 領取',
     patientIntro:
       '請輸入由夕一物理治療師提供的專屬病人編號，即可於手機或電腦直接查閱及下載您的個人居家復康動作清單 PDF。',
     inputLabel: '病人專屬編號',
     inputPlaceholder: '請輸入編號（例如：YT-8K42P）',
     submitBtn: '開啟動作清單',
-    staffIntro:
-      '供診所物理治療師及運動治療師登入使用，以建立專屬病人編號、上載 PDF 動作清單及複製 WhatsApp 通知訊息發送給客人。',
-    staffPassLabel: '治療師管理密碼',
-    staffPassPlaceholder: '請輸入診所管理密碼',
-    staffLoginBtn: '登入管理介面',
     notFound: '找不到此編號的動作清單，請核對英文字母及數字是否正確（不含空格）。',
-    invalidStaffPass: '管理密碼不正確，請重新輸入。',
     forgotHelp: '忘記或遺失編號？WhatsApp 聯絡診所重新獲取',
     forgotMsg: '你好，我忘記了夕一物理治療的個人動作清單編號，希望查詢重新領取。',
     patientGuideTitle: '求診客人｜3 步下載復康動作清單方法',
@@ -272,9 +262,7 @@ export function ExercisePortalModal({
   const cloudEnabled = isCloudStorageConfigured()
 
   const [view, setView] = useState<PortalView>('gate')
-  const [gateTab, setGateTab] = useState<GateTab>('patient')
   const [codeInput, setCodeInput] = useState('')
-  const [staffPassInput, setStaffPassInput] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
   const [loadingLookup, setLoadingLookup] = useState(false)
   const [activePlan, setActivePlan] = useState<PatientExercisePlan | null>(null)
@@ -327,7 +315,7 @@ export function ExercisePortalModal({
     setErrorMsg('')
     setSavedBannerCode(null)
     setStaffError('')
-    setStaffPassInput('')
+    setCodeInput('')
     await refreshPlans()
     setView('therapist')
   }
@@ -340,7 +328,7 @@ export function ExercisePortalModal({
       setErrorMsg(c.notFound)
       return
     }
-    // Convenience: entering staff passcode in the main code box also opens therapist console
+    // Unified entry: entering clinic therapist passcode in the same access-code box opens the Therapist Console
     if (normalized === normalizeCode(THERAPIST_PORTAL_PASSCODE)) {
       await enterTherapistConsole()
       return
@@ -363,16 +351,6 @@ export function ExercisePortalModal({
     } finally {
       setLoadingLookup(false)
     }
-  }
-
-  const handleStaffLoginSubmit = async (e: FormEvent) => {
-    e.preventDefault()
-    setErrorMsg('')
-    if (normalizeCode(staffPassInput) !== normalizeCode(THERAPIST_PORTAL_PASSCODE)) {
-      setErrorMsg(c.invalidStaffPass)
-      return
-    }
-    await enterTherapistConsole()
   }
 
   const handleDownloadUploadedPdf = async (openInTab: boolean) => {
@@ -603,222 +581,97 @@ export function ExercisePortalModal({
 
             {/* Scrollable Body */}
             <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
-              {/* VIEW 1: PRODUCTION ACCESS GATE WITH CLEAR ROLE TABS & DOWNLOAD / UPLOAD GUIDES */}
+              {/* VIEW 1: UNIFIED ACCESS GATE (PATIENT CODE + THERAPIST PASSCODE VIA SAME INPUT) */}
               {view === 'gate' && (
                 <div className="space-y-6">
-                  {/* Role Switcher */}
-                  <div
-                    role="tablist"
-                    className="grid grid-cols-2 rounded-2xl bg-[#09090D] border border-white/[0.1] p-1"
-                  >
-                    <button
-                      id="portal-tab-patient"
-                      type="button"
-                      role="tab"
-                      aria-selected={gateTab === 'patient'}
-                      onClick={() => {
-                        setGateTab('patient')
-                        setErrorMsg('')
-                      }}
-                      className={`py-2.5 px-4 rounded-xl text-[13.5px] font-semibold transition-colors cursor-pointer ${
-                        gateTab === 'patient'
-                          ? 'bg-[#FDBB41] text-[#060608]'
-                          : 'text-[#C8C8D0] hover:text-[#F5F5F7]'
-                      }`}
-                    >
-                      {c.tabPatient}
-                    </button>
-                    <button
-                      id="portal-tab-staff"
-                      type="button"
-                      role="tab"
-                      aria-selected={gateTab === 'staff'}
-                      onClick={() => {
-                        setGateTab('staff')
-                        setErrorMsg('')
-                      }}
-                      className={`py-2.5 px-4 rounded-xl text-[13.5px] font-semibold transition-colors cursor-pointer ${
-                        gateTab === 'staff'
-                          ? 'bg-[#FDBB41] text-[#060608]'
-                          : 'text-[#C8C8D0] hover:text-[#F5F5F7]'
-                      }`}
-                    >
-                      {c.tabStaff}
-                    </button>
+                  <p className="text-[14.5px] sm:text-[15px] text-[#E4E4E7] leading-relaxed">
+                    {c.patientIntro}
+                  </p>
+
+                  <form onSubmit={(e) => void handlePatientSubmit(e)} className="space-y-4">
+                    <div>
+                      <label
+                        htmlFor="portal-code-input"
+                        className="block text-[12px] font-mono-tech tracking-[0.12em] uppercase text-[#B8B8C2] mb-2"
+                      >
+                        {c.inputLabel}
+                      </label>
+                      <div className="flex flex-col sm:flex-row gap-3">
+                        <div className="relative flex-1">
+                          <KeyRound className="w-4 h-4 text-[#FDBB41] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <input
+                            id="portal-code-input"
+                            type="text"
+                            autoComplete="off"
+                            spellCheck={false}
+                            value={codeInput}
+                            onChange={(e) => {
+                              setCodeInput(e.target.value.toUpperCase())
+                              setErrorMsg('')
+                            }}
+                            placeholder={c.inputPlaceholder}
+                            className="w-full rounded-2xl bg-[#09090D] border border-white/[0.14] focus:border-[#FDBB41] focus:outline-none pl-11 pr-4 py-3.5 text-[16px] font-mono-tech tracking-[0.12em] text-[#F5F5F7] placeholder:text-[#71717A] transition-colors"
+                          />
+                        </div>
+                        <button
+                          id="portal-code-submit"
+                          type="submit"
+                          disabled={loadingLookup}
+                          className="rounded-2xl bg-[#FDBB41] hover:bg-[#FCD277] disabled:opacity-60 text-[#060608] font-bold text-[15px] px-7 py-3.5 transition-colors cursor-pointer shrink-0 shadow-[0_12px_30px_-10px_rgba(253,187,65,0.45)]"
+                        >
+                          {c.submitBtn}
+                        </button>
+                      </div>
+                    </div>
+
+                    {errorMsg && (
+                      <div
+                        id="portal-error-banner"
+                        className="rounded-xl bg-red-500/10 border border-red-400/30 px-4 py-3 flex items-start gap-2.5 text-[13.5px] text-red-200"
+                      >
+                        <AlertCircle className="w-4 h-4 text-red-300 shrink-0 mt-0.5" />
+                        <span>{errorMsg}</span>
+                      </div>
+                    )}
+                  </form>
+
+                  {/* Clear 3-Step Patient Download Guide */}
+                  <div className="rounded-2xl bg-[#0B0B0F] border border-white/[0.08] p-5 space-y-4">
+                    <p className="text-[12.5px] font-semibold tracking-[0.06em] text-[#FDBB41]">
+                      {c.patientGuideTitle}
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                      {c.patientSteps.map((st) => (
+                        <div
+                          key={st.num}
+                          className="rounded-xl bg-[#121217] border border-white/[0.07] p-3.5"
+                        >
+                          <p className="font-mono-tech text-[11px] font-bold text-[#FDBB41] mb-1">
+                            STEP {st.num}
+                          </p>
+                          <p className="text-[13.5px] font-semibold text-[#F5F5F7] mb-1">
+                            {st.title}
+                          </p>
+                          <p className="text-[12.5px] text-[#C8C8D0] leading-relaxed">
+                            {st.desc}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
-                  {/* TAB A: PATIENT CODE DOWNLOAD */}
-                  {gateTab === 'patient' && (
-                    <div className="space-y-6">
-                      <p className="text-[14.5px] sm:text-[15px] text-[#E4E4E7] leading-relaxed">
-                        {c.patientIntro}
-                      </p>
-
-                      <form onSubmit={(e) => void handlePatientSubmit(e)} className="space-y-4">
-                        <div>
-                          <label
-                            htmlFor="portal-code-input"
-                            className="block text-[12px] font-mono-tech tracking-[0.12em] uppercase text-[#B8B8C2] mb-2"
-                          >
-                            {c.inputLabel}
-                          </label>
-                          <div className="flex flex-col sm:flex-row gap-3">
-                            <div className="relative flex-1">
-                              <KeyRound className="w-4 h-4 text-[#FDBB41] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-                              <input
-                                id="portal-code-input"
-                                type="text"
-                                autoComplete="off"
-                                spellCheck={false}
-                                value={codeInput}
-                                onChange={(e) => {
-                                  setCodeInput(e.target.value.toUpperCase())
-                                  setErrorMsg('')
-                                }}
-                                placeholder={c.inputPlaceholder}
-                                className="w-full rounded-2xl bg-[#09090D] border border-white/[0.14] focus:border-[#FDBB41] focus:outline-none pl-11 pr-4 py-3.5 text-[16px] font-mono-tech tracking-[0.12em] text-[#F5F5F7] placeholder:text-[#71717A] transition-colors"
-                              />
-                            </div>
-                            <button
-                              id="portal-code-submit"
-                              type="submit"
-                              disabled={loadingLookup}
-                              className="rounded-2xl bg-[#FDBB41] hover:bg-[#FCD277] disabled:opacity-60 text-[#060608] font-bold text-[15px] px-7 py-3.5 transition-colors cursor-pointer shrink-0 shadow-[0_12px_30px_-10px_rgba(253,187,65,0.45)]"
-                            >
-                              {c.submitBtn}
-                            </button>
-                          </div>
-                        </div>
-
-                        {errorMsg && (
-                          <div
-                            id="portal-error-banner"
-                            className="rounded-xl bg-red-500/10 border border-red-400/30 px-4 py-3 flex items-start gap-2.5 text-[13.5px] text-red-200"
-                          >
-                            <AlertCircle className="w-4 h-4 text-red-300 shrink-0 mt-0.5" />
-                            <span>{errorMsg}</span>
-                          </div>
-                        )}
-                      </form>
-
-                      {/* Clear 3-Step Patient Download Guide */}
-                      <div className="rounded-2xl bg-[#0B0B0F] border border-white/[0.08] p-5 space-y-4">
-                        <p className="text-[12.5px] font-semibold tracking-[0.06em] text-[#FDBB41]">
-                          {c.patientGuideTitle}
-                        </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                          {c.patientSteps.map((st) => (
-                            <div
-                              key={st.num}
-                              className="rounded-xl bg-[#121217] border border-white/[0.07] p-3.5"
-                            >
-                              <p className="font-mono-tech text-[11px] font-bold text-[#FDBB41] mb-1">
-                                STEP {st.num}
-                              </p>
-                              <p className="text-[13.5px] font-semibold text-[#F5F5F7] mb-1">
-                                {st.title}
-                              </p>
-                              <p className="text-[12.5px] text-[#C8C8D0] leading-relaxed">
-                                {st.desc}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* WhatsApp Recovery Link */}
-                      <div className="pt-2 border-t border-white/[0.07] flex items-center justify-between flex-wrap gap-3">
-                        <a
-                          href={helpWaUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-[13px] font-medium text-[#E4E4E7] hover:text-[#FDBB41] transition-colors"
-                        >
-                          <MessageCircle className="w-4 h-4 text-[#FDBB41]" />
-                          <span>{c.forgotHelp}</span>
-                        </a>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* TAB B: THERAPIST CONSOLE LOGIN & 3-STEP UPLOAD GUIDE */}
-                  {gateTab === 'staff' && (
-                    <div className="space-y-6">
-                      <p className="text-[14.5px] sm:text-[15px] text-[#E4E4E7] leading-relaxed">
-                        {c.staffIntro}
-                      </p>
-
-                      <form onSubmit={(e) => void handleStaffLoginSubmit(e)} className="space-y-4">
-                        <div>
-                          <label
-                            htmlFor="portal-staff-pass-input"
-                            className="block text-[12px] font-mono-tech tracking-[0.12em] uppercase text-[#B8B8C2] mb-2"
-                          >
-                            {c.staffPassLabel}
-                          </label>
-                          <div className="flex flex-col sm:flex-row gap-3">
-                            <div className="relative flex-1">
-                              <Lock className="w-4 h-4 text-[#FDBB41] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-                              <input
-                                id="portal-staff-pass-input"
-                                type="password"
-                                autoComplete="current-password"
-                                value={staffPassInput}
-                                onChange={(e) => {
-                                  setStaffPassInput(e.target.value)
-                                  setErrorMsg('')
-                                }}
-                                placeholder={c.staffPassPlaceholder}
-                                className="w-full rounded-2xl bg-[#09090D] border border-white/[0.14] focus:border-[#FDBB41] focus:outline-none pl-11 pr-4 py-3.5 text-[16px] font-mono-tech tracking-[0.08em] text-[#F5F5F7] placeholder:text-[#71717A] transition-colors"
-                              />
-                            </div>
-                            <button
-                              id="portal-staff-login-btn"
-                              type="submit"
-                              className="rounded-2xl bg-[#FDBB41] hover:bg-[#FCD277] text-[#060608] font-bold text-[15px] px-7 py-3.5 transition-colors cursor-pointer shrink-0 shadow-[0_12px_30px_-10px_rgba(253,187,65,0.45)]"
-                            >
-                              {c.staffLoginBtn}
-                            </button>
-                          </div>
-                        </div>
-
-                        {errorMsg && (
-                          <div
-                            id="portal-error-banner"
-                            className="rounded-xl bg-red-500/10 border border-red-400/30 px-4 py-3 flex items-start gap-2.5 text-[13.5px] text-red-200"
-                          >
-                            <AlertCircle className="w-4 h-4 text-red-300 shrink-0 mt-0.5" />
-                            <span>{errorMsg}</span>
-                          </div>
-                        )}
-                      </form>
-
-                      {/* Clear 3-Step Therapist Upload & Distribution Guide */}
-                      <div className="rounded-2xl bg-[#0B0B0F] border border-white/[0.08] p-5 space-y-4">
-                        <p className="text-[12.5px] font-semibold tracking-[0.06em] text-[#FDBB41]">
-                          {c.staffGuideTitle}
-                        </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                          {c.staffSteps.map((st) => (
-                            <div
-                              key={st.num}
-                              className="rounded-xl bg-[#121217] border border-white/[0.07] p-3.5"
-                            >
-                              <p className="font-mono-tech text-[11px] font-bold text-[#FDBB41] mb-1">
-                                STEP {st.num}
-                              </p>
-                              <p className="text-[13.5px] font-semibold text-[#F5F5F7] mb-1">
-                                {st.title}
-                              </p>
-                              <p className="text-[12.5px] text-[#C8C8D0] leading-relaxed">
-                                {st.desc}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  )}
+                  {/* WhatsApp Recovery Link */}
+                  <div className="pt-2 border-t border-white/[0.07] flex items-center justify-between flex-wrap gap-3">
+                    <a
+                      href={helpWaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-[13px] font-medium text-[#E4E4E7] hover:text-[#FDBB41] transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4 text-[#FDBB41]" />
+                      <span>{c.forgotHelp}</span>
+                    </a>
+                  </div>
                 </div>
               )}
 
@@ -998,6 +851,31 @@ export function ExercisePortalModal({
                       </button>
                     </div>
                   )}
+
+                  {/* Clear 3-Step Therapist Upload & Distribution Guide */}
+                  <div className="rounded-2xl bg-[#0B0B0F] border border-white/[0.08] p-4 sm:p-5 space-y-3">
+                    <p className="text-[12.5px] font-semibold tracking-[0.06em] text-[#FDBB41]">
+                      {c.staffGuideTitle}
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {c.staffSteps.map((st) => (
+                        <div
+                          key={st.num}
+                          className="rounded-xl bg-[#121217] border border-white/[0.07] p-3"
+                        >
+                          <p className="font-mono-tech text-[11px] font-bold text-[#FDBB41] mb-0.5">
+                            STEP {st.num}
+                          </p>
+                          <p className="text-[13px] font-semibold text-[#F5F5F7] mb-0.5">
+                            {st.title}
+                          </p>
+                          <p className="text-[12px] text-[#C8C8D0] leading-relaxed">
+                            {st.desc}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
 
                   {/* Upload New Plan Form */}
                   <form

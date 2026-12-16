@@ -1,5 +1,5 @@
 import type { Lang } from './content'
-import { CLINIC_INSTAGRAM_URL } from './content'
+import { IMAGES } from '../assets'
 
 export type MediaInterviewType = 'article' | 'video'
 
@@ -23,96 +23,123 @@ export interface EventPhotoHighlightItem {
   index: string
   /** Optional event photo URL / imported image; renders a sleek numbered placeholder card when omitted */
   image?: string
+  /** Optional CSS object-position focal point so subjects stay properly framed */
+  focalClass?: string
   tag: Record<Lang, string>
   caption: Record<Lang, string>
 }
 
 /**
  * Editable data for "05 / 受邀訪問與活動花絮" — Sub-section A: 受邀訪問（報道 / 影片）.
- * Replace `title`, `summary`, `outlet`, `date`, `url`, and optional `coverImage` once real materials are ready.
+ * Linked to the clinic's Instagram features provided by the user.
  */
 export const MEDIA_INTERVIEWS: MediaInterviewItem[] = [
   {
     id: 'interview-01',
     index: '01',
     type: 'article',
-    url: CLINIC_INSTAGRAM_URL, // TODO: Replace with actual news/article URL
+    url: 'https://www.instagram.com/share/IBYe3xeZs',
     outlet: {
-      zh: '媒體報道 · 預覽位 01',
-      en: 'Media Article · Preview Slot 01',
+      zh: 'Instagram 精選 · 01',
+      en: 'Instagram Feature · 01',
     },
-    date: '待更新 · YYYY.MM',
+    date: 'IG · 01',
     title: {
-      zh: '受邀媒體專訪報道 01（標題待更新）',
-      en: 'Featured Media Article 01 (Title Pending)',
+      zh: '夕一物理治療精選分享 01',
+      en: 'Yuitsu Physiotherapy Feature 01',
     },
     summary: {
-      zh: '預留位置供日後放上專欄文章、報章或網上媒體專訪簡介；點擊整張卡片將直接跳轉至原報道網站閱讀全文。',
-      en: 'Reserved preview slot for press coverage or online feature summary. Clicking this card opens the external publication directly in a new tab.',
+      zh: '點擊卡片將直接前往夕一物理治療中心官方 Instagram 精選帖文／報道內容瀏覽詳情。',
+      en: 'Click this card to open the featured Yuitsu Physiotherapy Instagram post directly in a new tab.',
     },
     ctaLabel: {
-      zh: '前往閱讀報道',
-      en: 'Read Full Article',
+      zh: '前往 Instagram 查看',
+      en: 'View on Instagram',
     },
   },
   {
     id: 'interview-02',
     index: '02',
     type: 'video',
-    url: CLINIC_INSTAGRAM_URL, // TODO: Replace with actual YouTube / TV / IG Reels video URL
+    url: 'https://www.instagram.com/share/QL4fWZM4t',
     outlet: {
-      zh: '專題影片 · 預覽位 02',
-      en: 'Featured Video · Preview Slot 02',
+      zh: 'Instagram 影片 · 02',
+      en: 'Instagram Video · 02',
     },
-    date: '待更新 · YYYY.MM',
+    date: 'IG · 02',
     title: {
-      zh: '受邀電視／網上影片訪問 02（標題待更新）',
-      en: 'Invited Video Interview 02 (Title Pending)',
+      zh: '夕一物理治療精選影片 02',
+      en: 'Yuitsu Physiotherapy Video Feature 02',
     },
     summary: {
-      zh: '預留位置供日後放上電視節目、YouTube 專訪或 IG Reels 影片摘要；點擊整張卡片將直接連結至影片平台觀看。',
-      en: 'Reserved preview slot for TV interviews, YouTube features, or video reels. Clicking this card opens the external video directly in a new tab.',
+      zh: '點擊卡片將直接前往夕一物理治療中心官方 Instagram 短片／訪問實況觀看完整影片。',
+      en: 'Click this card to watch the featured Yuitsu Physiotherapy Instagram video directly in a new tab.',
     },
     ctaLabel: {
-      zh: '前往觀看影片',
-      en: 'Watch Video',
+      zh: '前往觀看 Instagram 影片',
+      en: 'Watch on Instagram',
     },
   },
 ]
 
 /**
  * Editable data for "05 / 受邀訪問與活動花絮" — Sub-section B: 活動花絮（相片橫向自動滑動）.
- * Drop an imported `image` into any item below to automatically replace the numbered placeholder card.
+ * Restored with the 5 field & team physiotherapy photos from the clinic PDF.
  */
 export const EVENT_PHOTO_HIGHLIGHTS: EventPhotoHighlightItem[] = [
   {
     id: 'event-photo-01',
     index: '01',
-    tag: { zh: '活動花絮 01', en: 'Event Highlight 01' },
-    caption: { zh: '相片佔位 01｜日後更新講座、工作坊或活動實況相片', en: 'Photo Slot 01 · Ready for event & workshop photography' },
+    image: IMAGES.fieldPitchCare,
+    focalClass: 'object-[50%_22%]',
+    tag: { zh: '港隊足球隨隊醫療', en: 'HK Football Pitch-Side' },
+    caption: {
+      zh: '香港足球代表隊國際賽事場邊即時治療與護貼支援',
+      en: 'Pitch-side physiotherapy & taping for HK Representative Football Team',
+    },
   },
   {
     id: 'event-photo-02',
     index: '02',
-    tag: { zh: '活動花絮 02', en: 'Event Highlight 02' },
-    caption: { zh: '相片佔位 02｜日後更新賽事隨隊或健康講座現場紀錄', en: 'Photo Slot 02 · Ready for matchday or seminar highlights' },
+    image: IMAGES.fieldStadiumLineup,
+    focalClass: 'object-[50%_25%]',
+    tag: { zh: '國際賽事隨隊團隊', en: 'International Matchday' },
+    caption: {
+      zh: '大型國際足球賽事賽前熱身與跨專業醫療團隊協作',
+      en: 'Pre-match preparation & multidisciplinary medical support at stadium',
+    },
   },
   {
     id: 'event-photo-03',
     index: '03',
-    tag: { zh: '活動花絮 03', en: 'Event Highlight 03' },
-    caption: { zh: '相片佔位 03｜日後更新社群復康體驗與交流時刻', en: 'Photo Slot 03 · Ready for community rehab & clinic moments' },
+    image: IMAGES.fieldLockerRoom,
+    focalClass: 'object-[50%_20%]',
+    tag: { zh: '更衣室賽前評估', en: 'Locker-Room Prep' },
+    caption: {
+      zh: '賽前關節活動度檢查、急性肌肉防護貼紮與狀態調整',
+      en: 'Pre-match joint mobility screening, protective taping & readiness care',
+    },
   },
   {
     id: 'event-photo-04',
     index: '04',
-    tag: { zh: '活動花絮 04', en: 'Event Highlight 04' },
-    caption: { zh: '相片佔位 04｜日後更新媒體拍攝或團隊活動花絮', en: 'Photo Slot 04 · Ready for behind-the-scenes media moments' },
+    image: IMAGES.fieldJudo,
+    focalClass: 'object-[50%_22%]',
+    tag: { zh: '香港柔道代表隊', en: 'HK Judo Team' },
+    caption: {
+      zh: '香港柔道代表隊公開賽隨隊物理治療及急性創傷處理',
+      en: 'Tournament sideline physiotherapy & acute injury care for HK Judo Team',
+    },
   },
   {
     id: 'event-photo-05',
     index: '05',
-    tag: { zh: '活動花絮 05', en: 'Event Highlight 05' },
-    caption: { zh: '相片佔位 05｜日後更新受邀分享與合作機構活動留影', en: 'Photo Slot 05 · Ready for guest talks & partner events' },
+    image: IMAGES.fieldSideline,
+    focalClass: 'object-[50%_25%]',
+    tag: { zh: '場邊動態復康', en: 'Sideline Rehab' },
+    caption: {
+      zh: '運動員賽中即時評估、軟組織鬆弛與重返賽場支援',
+      en: 'In-competition athlete assessment, soft tissue release & return-to-play',
+    },
   },
 ]
