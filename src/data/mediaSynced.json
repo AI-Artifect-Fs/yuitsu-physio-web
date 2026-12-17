@@ -26,7 +26,7 @@
   {
     "id": "media-01",
     "index": "01",
-    "type": "article",
+    "type": "video",
     "url": "https://www.instagram.com/share/IBYe3xeZs",
     "coverImage": "./media-covers/media-01.jpg",
     "outlet": {
@@ -43,8 +43,8 @@
       "en": "<< 𝙎𝙏𝙄𝘾𝙆 𝙈𝙊𝘽𝙄𝙇𝙄𝙏𝙔 >>\n\n感謝 @hk.hoy @be_plus_hk 邀請進行專訪✨\nEP.1 Part 1 - 甚麼是筋膜伸展棍 Stick Mobility？\n\n#物理治療 #stickmobility #筋膜"
     },
     "ctaLabel": {
-      "zh": "前往閱讀報道",
-      "en": "Read Article"
+      "zh": "前往觀看影片",
+      "en": "Watch Video"
     }
   }
 ]
