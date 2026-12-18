@@ -238,7 +238,20 @@ function classifyType(rawType, url) {
 
 function isPublishedStatus(rawStatus) {
   const s = (rawStatus || '').trim().toLowerCase()
-  return s === '發佈' || s === '發布' || s === 'published' || s === 'true' || s === 'yes' || s === '是'
+  if (!s) return true
+  if (
+    s === '草稿' ||
+    s === 'draft' ||
+    s === '隱藏' ||
+    s === 'hidden' ||
+    s === '停用' ||
+    s === 'false' ||
+    s === 'no' ||
+    s === '否'
+  ) {
+    return false
+  }
+  return true
 }
 
 function padIndex(rawIndex, fallbackNum) {
