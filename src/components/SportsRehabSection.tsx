@@ -84,6 +84,12 @@ export function SportsRehabSection({ lang }: SportsRehabSectionProps) {
                 : i === 2
                   ? 'object-[50%_38%]'
                   : 'object-center'
+            const dims =
+              i === 0
+                ? { width: 1000, height: 1211 }
+                : i === 1
+                  ? { width: 480, height: 576 }
+                  : { width: 900, height: 1600 }
             return (
               <motion.div
                 key={card.title}
@@ -103,6 +109,10 @@ export function SportsRehabSection({ lang }: SportsRehabSectionProps) {
                       transition={{ duration: 1.0, delay: i * 0.08, ease: APPLE_EASE }}
                       src={card.image}
                       alt={card.title}
+                      width={dims.width}
+                      height={dims.height}
+                      loading="lazy"
+                      decoding="async"
                       className={`w-full h-full object-cover ${imgPos} transition-transform duration-700 ease-out group-hover:scale-105`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#131318] via-[#131318]/20 to-transparent" />

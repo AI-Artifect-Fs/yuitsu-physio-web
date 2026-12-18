@@ -33,9 +33,7 @@ jobs:
       - name: Build production site
         env:
           BASE_PATH: './'
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-          VITE_STAFF_PASSCODE: ${{ secrets.VITE_STAFF_PASSCODE }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
         run: npm run build
 
       - name: Upload GitHub Pages artifact

@@ -15,6 +15,7 @@ import {
   buildWhatsAppUrl,
 } from '../data/content'
 import { MaskedReveal, APPLE_EASE } from './MotionPrimitives'
+import { trackClinicEvent } from '../utils/analytics'
 
 interface HeroSectionProps {
   lang: Lang
@@ -65,6 +66,10 @@ export function HeroSection({ lang }: HeroSectionProps) {
           <img
             src={IMAGES.clinicReception}
             alt={t.brandFull}
+            width={1400}
+            height={1055}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#060608]/80 via-[#060608]/55 to-[#060608]" />
@@ -87,7 +92,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
             </MaskedReveal>
 
             <h1
-              className={`text-[44px] sm:text-[64px] lg:text-[78px] font-bold text-[#F5F5F7] ${
+              className={`text-[40px] min-[390px]:text-[44px] sm:text-[64px] lg:text-[76px] font-bold text-[#F5F5F7] ${
                 lang === 'zh' ? 'display-zh' : 'display-tight'
               }`}
             >
@@ -129,10 +134,12 @@ export function HeroSection({ lang }: HeroSectionProps) {
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-track="whatsapp_booking"
+                onClick={() => trackClinicEvent('whatsapp_click', { location: 'hero' })}
                 whileHover={{ scale: 1.03, y: -1 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 24 }}
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#FDBB41] hover:bg-[#FCD277] text-[#060608] font-semibold text-[15px] px-7 py-3.5 transition-colors duration-200 shadow-[0_12px_36px_-10px_rgba(253,187,65,0.55)]"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#FDBB41] hover:bg-[#FCD277] text-[#060608] font-semibold text-[15px] px-7 py-3.5 min-h-[48px] transition-colors duration-200 shadow-[0_12px_36px_-10px_rgba(253,187,65,0.55)]"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
                 <span>{t.hero.primaryCta}</span>

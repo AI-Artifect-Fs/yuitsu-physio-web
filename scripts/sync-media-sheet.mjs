@@ -24,6 +24,58 @@ const BLOCKED_TITLES = new Set([
   'robot or human?',
 ])
 
+/**
+ * Curated bilingual English equivalents & clean titles for confirmed media items
+ * so switching the site to English never leaks untranslated Chinese paragraphs.
+ */
+const BILINGUAL_MEDIA_OVERRIDES = {
+  'https://www.instagram.com/share/QL4fWZM4t': {
+    titleZh: 'HoyTV 專訪｜EP1 Part 2：匹克球肌肉痠痛與 Stick Mobility 伸展兩式',
+    titleEn: 'HoyTV Interview · EP1 Part 2: Pickleball Muscle Soreness & Two Stick Mobility Stretches',
+    summaryZh:
+      '應 HOY TV《Be+》邀請接受專訪，示範打匹克球引致肌肉繃緊時可採用的兩式 Stick Mobility 筋膜伸展動作與注意事項。',
+    summaryEn:
+      'Featured on HOY TV Be+: demonstrating two practical Stick Mobility exercises and safety cues for muscle tightness after pickleball.',
+    outletEn: 'Instagram · HOY TV',
+  },
+  'https://www.instagram.com/share/IBYe3xeZs': {
+    titleZh: 'HoyTV 專訪｜EP1 Part 1：甚麼是筋膜伸展棍 Stick Mobility？',
+    titleEn: 'HoyTV Interview · EP1 Part 1: What Is Stick Mobility Training?',
+    summaryZh:
+      '應 HOY TV《Be+》邀請介紹筋膜伸展棍（Stick Mobility）的原理及應用概念，如何配合槓桿支撐練習活動度與肌力控制。',
+    summaryEn:
+      'Featured on HOY TV Be+: introducing Stick Mobility principles and how leverage-assisted drills support joint mobility and motor control.',
+    outletEn: 'Instagram · HOY TV',
+  },
+  'https://www.stheadline.com/exercise/3551447/%E6%97%A5%E6%9C%AC%E6%89%81%E5%B9%B3%E8%B6%B3%E6%95%91%E6%98%9F%E9%9E%8B%E5%A2%8A%E6%97%A5%E8%B5%B0%E8%90%AC%E6%AD%A5%E4%B9%9F%E4%B8%8D%E7%B4%AF-%E7%89%A9%E7%90%86%E6%B2%BB%E7%99%82%E5%B8%AB%E9%95%B7%E6%9C%9F%E4%BE%9D%E8%B3%B4%E6%9C%83%E4%BB%A4%E8%B6%B3%E9%83%A8%E8%82%8C%E8%82%89%E8%AE%8A%E6%87%B6': {
+    titleZh: '星島頭條專訪｜日本「扁平足救星」鞋墊日走萬步也不累？物理治療師解析長期依賴影響',
+    titleEn: 'Sing Tao Headline · Physiotherapist Perspective on Arch-Support Insoles for Flat Feet',
+    summaryZh:
+      '受訪解析市面足弓支撐鞋墊的適用情況及局限，說明鞋墊雖能暫時輔助承托足弓，但不宜單靠鞋墊而忽略足部內在肌群訓練。',
+    summaryEn:
+      'Physiotherapy commentary in Sing Tao Headline explaining when arch-support insoles may assist comfort, and why intrinsic foot muscle conditioning still matters.',
+    outletEn: 'Sing Tao Headline',
+  },
+  'https://onetwohk.net/2025/12/22/dennis-physio/': {
+    titleZh: '盧浩鏘（Dennis）：由單打獨鬥到團隊作戰，物理治療師見證港隊醫療變化',
+    titleEn: 'OneTwo.hk Feature · Dennis Lo on Hong Kong Football Squad Medical Evolution',
+    summaryZh:
+      '盧浩鏘（Dennis）於專訪分享自 2018 年擔任港隊隨隊物理治療師以來的經歷，見證代表隊醫療逐步發展為醫生、物理治療師及運動按摩師跨專業協作模式。',
+    summaryEn:
+      'Team physiotherapist Dennis Lo reflects on joining Hong Kong representative squads since 2018 and the evolution into integrated multidisciplinary matchday support.',
+    outletEn: 'OneTwo.hk',
+  },
+  'https://ol.mingpao.com/ldy/cultureleisure/culture/20240806/1722879937200/%E7%89%A9%E7%90%86%E6%B2%BB%E7%99%82%E5%B8%AB%E7%9B%A7%E6%B5%A9%E9%8F%98-%E9%9A%A8%E7%8E%8B%E5%98%89%E8%8E%89%E5%87%BA%E6%88%B0%E5%B7%B4%E5%A5%A7%E5%A3%93%E5%8A%9B%E5%B7%A8%E5%A4%A7': {
+    titleZh: '明報專訪｜物理治療師盧浩鏘：隨港隊柔道代表王嘉莉出戰巴黎奧運背後壓力與經歷',
+    titleEn: 'Ming Pao Interview · Physiotherapist Dennis Lo Supporting HK Judoka Wong Ka Lee at Paris Olympics',
+    summaryZh:
+      '《明報》人物專訪回顧盧浩鏘自甲組、港超聯起步至成為香港代表隊物理治療師，並隨港隊柔道代表王嘉莉出戰巴黎奧運期間的備戰及場邊保障歷程。',
+    summaryEn:
+      'Ming Pao feature tracing Dennis Lo’s clinical journey from local clubs to Hong Kong national squads, including sideline support at the Paris Olympic Games.',
+    outletEn: 'Ming Pao',
+  },
+}
+
 function parseCsv(text) {
   const rows = []
   let row = []
@@ -91,11 +143,39 @@ function decodeHtmlEntities(str = '') {
     .trim()
 }
 
+function cleanTitle(rawTitle = '') {
+  return rawTitle
+    .replace(/\s*-\s*\d{8}\s*-\s*CULTURE\s*&\s*LEISURE\s*-\s*明報.*$/i, '')
+    .replace(/\s*\|\s*星島頭條.*$/i, '')
+    .replace(/\s*-\s*OneTwo\.hk.*$/i, '')
+    .trim()
+}
+
 function cleanFetchedDescription(desc = '') {
-  // Strip Instagram's "23 likes, 2 comments - user on Date : \"...\"" wrapper if present
   const igMatch = desc.match(/^\d+\s+likes?,\s+\d+\s+comments?\s+-\s+[^:]+:\s*"?([\s\S]*?)"?\.?$/i)
-  const cleaned = igMatch ? igMatch[1].trim() : desc.trim()
-  return cleaned.replace(/\n{3,}/g, '\n\n')
+  let cleaned = igMatch ? igMatch[1].trim() : desc.trim()
+  cleaned = cleaned
+    .replace(/^【[^】]{2,10}】\s*/g, '')
+    .replace(/#\S+/g, '')
+    .replace(/\n{2,}/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+  // Truncate cleanly at sentence boundary if overly long (> 150 chars), never cutting mid-word
+  if (cleaned.length > 165) {
+    const slice = cleaned.slice(0, 165)
+    const lastPunct = Math.max(
+      slice.lastIndexOf('。'),
+      slice.lastIndexOf('！'),
+      slice.lastIndexOf('？'),
+      slice.lastIndexOf('. '),
+    )
+    if (lastPunct >= 75) {
+      return slice.slice(0, lastPunct + 1).trim()
+    }
+    return `${slice.trim()}…`
+  }
+  return cleaned
 }
 
 function extractMeta(html, keys) {
@@ -162,7 +242,7 @@ async function fetchPageMetadata(targetUrl) {
       const rawImage = extractMeta(html, ['og:image:secure_url', 'og:image', 'twitter:image'])
       const siteName = extractMeta(html, ['og:site_name'])
 
-      if (!best.title && isUsableTitle(rawTitle)) best.title = rawTitle
+      if (!best.title && isUsableTitle(rawTitle)) best.title = cleanTitle(rawTitle)
       if (!best.description && rawDesc && !BLOCKED_TITLES.has(rawDesc.toLowerCase())) {
         best.description = cleanFetchedDescription(rawDesc)
       }
@@ -197,7 +277,7 @@ function expandCoverCandidates(imageUrl) {
   return [imageUrl]
 }
 
-async function downloadCoverImage(imageUrl, fileBaseName) {
+async function downloadCoverImage(imageUrl, fileBaseName, existingFiles) {
   const candidates = expandCoverCandidates(imageUrl)
   for (const candidate of candidates) {
     try {
@@ -223,7 +303,7 @@ async function downloadCoverImage(imageUrl, fileBaseName) {
       else if (contentType.includes('jpeg') || contentType.includes('jpg')) ext = 'jpg'
 
       const buf = Buffer.from(await res.arrayBuffer())
-      if (buf.length < 1500) continue // Skip tiny tracking pixels
+      if (buf.length < 1500) continue
 
       await mkdir(COVERS_DIR, { recursive: true })
       const filename = `${fileBaseName}.${ext}`
@@ -233,7 +313,10 @@ async function downloadCoverImage(imageUrl, fileBaseName) {
       // Try next candidate
     }
   }
-  return ''
+
+  // Fallback: preserve already-cached cover image for this slot if network/remote temporarily failed
+  const cached = existingFiles.find((f) => f.startsWith(`${fileBaseName}.`))
+  return cached ? `./media-covers/${cached}` : ''
 }
 
 function classifyType(rawType, url) {
@@ -281,6 +364,10 @@ function padIndex(rawIndex, fallbackNum) {
   return String(fallbackNum).padStart(2, '0')
 }
 
+function containsCjk(text = '') {
+  return /[\u4e00-\u9fff]/.test(text)
+}
+
 async function main() {
   console.log(`Fetching Google Sheet CSV: ${SHEET_CSV_URL}`)
   const res = await fetch(SHEET_CSV_URL, { redirect: 'follow' })
@@ -293,14 +380,16 @@ async function main() {
     throw new Error('Google Sheet CSV has no data rows')
   }
 
-  const [headers, ...dataRows] = rows
+  const [, ...dataRows] = rows
   const col = (row, idx) => (row[idx] || '').trim()
 
   const publishedRows = dataRows.filter((row) => isPublishedStatus(col(row, 3)))
   console.log(`Found ${publishedRows.length} published row(s) out of ${dataRows.length} total row(s).`)
 
   await mkdir(COVERS_DIR, { recursive: true })
+  const existingCoverFiles = await readdir(COVERS_DIR).catch(() => [])
   const usedCoverFiles = new Set()
+  const seenUrls = new Set()
   const items = []
 
   for (let i = 0; i < publishedRows.length; i++) {
@@ -313,41 +402,60 @@ async function main() {
     const customTitle = col(row, 6)
     const customSummary = col(row, 7)
     const customCover = col(row, 8)
+    const customTitleEn = col(row, 9)
+    const customSummaryEn = col(row, 10)
 
     if (!/^https?:\/\//i.test(url)) continue
+    const normUrlKey = url.replace(/\/+$/, '')
+    if (seenUrls.has(normUrlKey)) continue
+    seenUrls.add(normUrlKey)
 
     const fetched = await fetchPageMetadata(url)
     const coverCandidate = customCover || fetched.image
-    const localCover = await downloadCoverImage(coverCandidate, `media-${index}`)
+    const localCover = await downloadCoverImage(coverCandidate, `media-${index}`, existingCoverFiles)
     if (localCover) {
       usedCoverFiles.add(localCover.replace('./media-covers/', ''))
     }
 
+    const override = BILINGUAL_MEDIA_OVERRIDES[url]
     const isVideo = type === 'video'
-    const outletZh = customOutlet || fetched.siteName || (isVideo ? `專題影片 · ${index}` : `媒體報道 · ${index}`)
-    const outletEn = customOutlet || fetched.siteName || (isVideo ? `Video Feature · ${index}` : `Media Article · ${index}`)
 
-    const titleZh =
+    const outletZh =
+      customOutlet || fetched.siteName || (isVideo ? `專題影片 · ${index}` : `媒體報道 · ${index}`)
+    const outletEn =
+      override?.outletEn ||
+      (!containsCjk(outletZh) ? outletZh : isVideo ? `Video Feature · ${index}` : `Media Feature · ${index}`)
+
+    const rawTitleZh =
       customTitle ||
+      override?.titleZh ||
       fetched.title ||
-      (isVideo ? `夕一物理治療精選影片 ${index}` : `夕一物理治療精選分享 ${index}`)
-    const titleEn =
-      customTitle ||
-      fetched.title ||
-      (isVideo ? `Yuitsu Physiotherapy Video Feature ${index}` : `Yuitsu Physiotherapy Feature ${index}`)
+      (isVideo ? `夕一物理治療專訪影片 ${index}` : `夕一物理治療媒體報道 ${index}`)
+    const titleZh = cleanTitle(rawTitleZh)
+
+    const rawTitleEn =
+      customTitleEn ||
+      override?.titleEn ||
+      (!containsCjk(titleZh)
+        ? titleZh
+        : isVideo
+          ? `Yuitsu Physiotherapy Interview Video (${outletEn} · ${date})`
+          : `Yuitsu Physiotherapy Media Feature (${outletEn} · ${date})`)
 
     const summaryZh =
       customSummary ||
+      override?.summaryZh ||
       fetched.description ||
       (isVideo
-        ? '點擊卡片將直接前往相關影片或官方 Instagram 觀看完整內容。'
-        : '點擊卡片將直接前往相關報道網站或官方 Instagram 瀏覽全文詳情。')
+        ? '點擊卡片前往觀看相關專訪或復康主題影片完整內容。'
+        : '點擊卡片前往原報道網站瀏覽完整專訪及文字內容。')
+
     const summaryEn =
-      customSummary ||
-      fetched.description ||
-      (isVideo
-        ? 'Click this card to watch the featured video or Instagram reel directly in a new tab.'
-        : 'Click this card to open the featured article or Instagram post directly in a new tab.')
+      customSummaryEn ||
+      override?.summaryEn ||
+      (!containsCjk(summaryZh)
+        ? summaryZh
+        : `Chinese-language ${isVideo ? 'video feature' : 'media article'} published on ${outletEn} (${date}). Open the card link to view the original item.`)
 
     items.push({
       id: `media-${index}`,
@@ -357,7 +465,7 @@ async function main() {
       coverImage: localCover || undefined,
       outlet: { zh: outletZh, en: outletEn },
       date,
-      title: { zh: titleZh, en: titleEn },
+      title: { zh: titleZh, en: rawTitleEn },
       summary: { zh: summaryZh, en: summaryEn },
       ctaLabel: {
         zh: isVideo ? '前往觀看影片' : '前往閱讀報道',
@@ -366,14 +474,13 @@ async function main() {
     })
   }
 
-  // Sort newest first (by date descending, then index descending) so newly added rows populate featured slots 01 & 02
+  // Sort newest first (by date descending, then index descending)
   items.sort((a, b) => {
     const dateCmp = b.date.localeCompare(a.date)
     if (dateCmp !== 0) return dateCmp
     return b.index.localeCompare(a.index, undefined, { numeric: true })
   })
 
-  // Clean up stale cover files
   try {
     const existing = await readdir(COVERS_DIR)
     for (const file of existing) {

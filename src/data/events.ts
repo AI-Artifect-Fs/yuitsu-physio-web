@@ -22,8 +22,9 @@ export interface MediaInterviewItem {
 export interface EventPhotoHighlightItem {
   id: string
   index: string
-  /** Optional event photo URL / imported image; renders a sleek numbered placeholder card when omitted */
-  image?: string
+  image: string
+  width: number
+  height: number
   /** Optional CSS object-position focal point so subjects stay properly framed */
   focalClass?: string
   tag: Record<Lang, string>
@@ -31,7 +32,7 @@ export interface EventPhotoHighlightItem {
 }
 
 /**
- * Synced automatically from the Google Sheet collector (`scripts/sync-media-sheet.mjs`)
+ * Synced from the clinic's Google Sheet collector (`scripts/sync-media-sheet.mjs`)
  * into `src/data/mediaSynced.json`.
  */
 export const MEDIA_INTERVIEWS: MediaInterviewItem[] =
@@ -40,7 +41,7 @@ export const MEDIA_INTERVIEWS: MediaInterviewItem[] =
 /**
  * Splits published media items into:
  * - `featured`: Top 2 spotlight cards (latest article + latest video, or top 2 if one type is absent)
- * - `archive`: All remaining published records displayed as compact small cards below
+ * - `archive`: Remaining published items rendered as compact cards below
  */
 export function splitFeaturedAndArchiveMedia(items: MediaInterviewItem[]): {
   featured: MediaInterviewItem[]
@@ -71,62 +72,72 @@ export function splitFeaturedAndArchiveMedia(items: MediaInterviewItem[]): {
 }
 
 /**
- * Editable data for "05 / 受邀訪問與活動花絮" — Sub-section B: 活動花絮（相片橫向自動滑動）.
+ * Field & Event Photo Marquee highlights (extensible array for adding clinic & team photos).
  */
 export const EVENT_PHOTO_HIGHLIGHTS: EventPhotoHighlightItem[] = [
   {
     id: 'event-photo-01',
     index: '01',
     image: IMAGES.fieldPitchCare,
+    width: 1400,
+    height: 932,
     focalClass: 'object-[50%_22%]',
     tag: { zh: '港隊足球隨隊醫療', en: 'HK Football Pitch-Side' },
     caption: {
-      zh: '香港足球代表隊國際賽事場邊即時治療與護貼支援',
-      en: 'Pitch-side physiotherapy & taping for HK Representative Football Team',
+      zh: '香港足球代表隊國際賽事場邊評估與護貼支援',
+      en: 'Pitch-side physiotherapy and taping support for HK Representative Football Team',
     },
   },
   {
     id: 'event-photo-02',
     index: '02',
     image: IMAGES.fieldStadiumLineup,
+    width: 1400,
+    height: 932,
     focalClass: 'object-[50%_25%]',
     tag: { zh: '國際賽事隨隊團隊', en: 'International Matchday' },
     caption: {
       zh: '大型國際足球賽事賽前熱身與跨專業醫療團隊協作',
-      en: 'Pre-match preparation & multidisciplinary medical support at stadium',
+      en: 'Pre-match preparation and multidisciplinary medical support at stadium',
     },
   },
   {
     id: 'event-photo-03',
     index: '03',
     image: IMAGES.fieldLockerRoom,
+    width: 1200,
+    height: 799,
     focalClass: 'object-[50%_20%]',
     tag: { zh: '更衣室賽前評估', en: 'Locker-Room Prep' },
     caption: {
-      zh: '賽前關節活動度檢查、急性肌肉防護貼紮與狀態調整',
-      en: 'Pre-match joint mobility screening, protective taping & readiness care',
+      zh: '賽前關節活動度檢查、急性肌肉防護貼紮與恢復支援',
+      en: 'Pre-match joint mobility screening, protective taping and recovery care',
     },
   },
   {
     id: 'event-photo-04',
     index: '04',
     image: IMAGES.fieldJudo,
+    width: 900,
+    height: 1200,
     focalClass: 'object-[50%_22%]',
     tag: { zh: '香港柔道代表隊', en: 'HK Judo Team' },
     caption: {
       zh: '香港柔道代表隊公開賽隨隊物理治療及急性創傷處理',
-      en: 'Tournament sideline physiotherapy & acute injury care for HK Judo Team',
+      en: 'Tournament sideline physiotherapy and acute injury care for HK Judo Team',
     },
   },
   {
     id: 'event-photo-05',
     index: '05',
     image: IMAGES.fieldSideline,
+    width: 900,
+    height: 1125,
     focalClass: 'object-[50%_25%]',
-    tag: { zh: '場邊動態復康', en: 'Sideline Rehab' },
+    tag: { zh: '場邊動態評估', en: 'Sideline Assessment' },
     caption: {
-      zh: '運動員賽中即時評估、軟組織鬆弛與重返賽場支援',
-      en: 'In-competition athlete assessment, soft tissue release & return-to-play',
+      zh: '賽事現場運動員即時檢查、軟組織放鬆及安全重返評估',
+      en: 'In-competition athlete assessment, soft tissue care and return-to-play screening',
     },
   },
 ]

@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion'
-import { Newspaper, Play, ArrowUpRight, Camera } from 'lucide-react'
-import type { Lang } from '../data/content'
+import { Newspaper, Play, ArrowUpRight } from 'lucide-react'
+import { COPY, type Lang } from '../data/content'
 import {
   MEDIA_INTERVIEWS,
   EVENT_PHOTO_HIGHLIGHTS,
   splitFeaturedAndArchiveMedia,
+  type EventPhotoHighlightItem,
 } from '../data/events'
 import {
   APPLE_EASE,
@@ -17,47 +18,47 @@ interface EventsSectionProps {
   lang: Lang
 }
 
-const SECTION_COPY = {
-  zh: {
-    chapter: '05 / 受邀訪問與活動花絮',
-    heading: '走進媒體與活動現場，\n分享實證物理治療。',
-    subheading:
-      '本部分劃分為「受邀訪問（報道／影片）」與「活動花絮（相片）」兩個區域，方便查閱外部媒體專訪連結及瀏覽診所各項活動實況。',
-    interviewsEyebrow: 'MEDIA INTERVIEWS · 報道／影片',
-    interviewsTitle: '受邀訪問（報道 / 影片）',
-    interviewsSub: '點擊卡片將直接開啟相關專訪報道、影片或官方 Instagram 精選分享。',
-    articleBadge: '媒體報道',
-    videoBadge: '專題影片',
-    archiveTitle: '更多已收錄專訪及影片紀錄',
-    photosEyebrow: 'EVENT HIGHLIGHTS · 活動相片',
-    photosTitle: '活動花絮（相片）',
-    photosSub: '橫向自動滑動相片紀實（滑鼠移上可暫停瀏覽），精選港隊隨隊醫療與各大運動賽事現場紀錄。',
-    photoSlotHint: '待換上活動相片',
-  },
-  en: {
-    chapter: '05 / Media & Event Highlights',
-    heading: 'On air and on site,\nsharing evidence-based care.',
-    subheading:
-      'Organized into two dedicated showcases—external Media Interviews (articles & videos) and a continuous Event Highlights photo filmstrip.',
-    interviewsEyebrow: 'MEDIA INTERVIEWS · ARTICLES & VIDEOS',
-    interviewsTitle: 'Media Interviews (Articles / Videos)',
-    interviewsSub: 'Click any card to open the featured publication, video, or official Instagram post directly.',
-    articleBadge: 'Article',
-    videoBadge: 'Video Feature',
-    archiveTitle: 'More Archived Features & Interviews',
-    photosEyebrow: 'EVENT HIGHLIGHTS · PHOTO GALLERY',
-    photosTitle: 'Event Highlights (Photos)',
-    photosSub: 'Seamless horizontal auto-scrolling filmstrip (pauses on hover) showcasing team physiotherapy & matchday moments.',
-    photoSlotHint: 'Photo slot ready',
-  },
-} as const
+function EventMarqueeFigure({
+  shot,
+  lang,
+  isDuplicate = false,
+}: {
+  shot: EventPhotoHighlightItem
+  lang: Lang
+  isDuplicate?: boolean
+}) {
+  return (
+    <figure
+      aria-hidden={isDuplicate || undefined}
+      className="relative w-[300px] sm:w-[400px] h-[240px] sm:h-[275px] rounded-2xl overflow-hidden surface-card flex-shrink-0 group transition-transform duration-500 ease-out hover:-translate-y-1.5 mr-5"
+    >
+      <img
+        src={shot.image}
+        alt={isDuplicate ? '' : shot.caption[lang]}
+        width={shot.width}
+        height={shot.height}
+        loading="eager"
+        decoding="async"
+        className={`w-full h-full object-cover ${shot.focalClass ?? 'object-center'} transition-transform duration-700 ease-out group-hover:scale-105`}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#060608]/95 via-[#060608]/30 to-transparent" />
+
+      <figcaption className="absolute bottom-4 left-5 right-5">
+        <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-[#FDBB41] mb-0.5">
+          {shot.tag[lang]}
+        </p>
+        <p className="text-[13px] font-medium text-[#F5F5F7] leading-snug">
+          {shot.caption[lang]}
+        </p>
+      </figcaption>
+    </figure>
+  )
+}
 
 export function EventsSection({ lang }: EventsSectionProps) {
-  const copy = SECTION_COPY[lang]
+  const copy = COPY[lang].events
   const { featured: featuredMedia, archive: archiveMedia } =
     splitFeaturedAndArchiveMedia(MEDIA_INTERVIEWS)
-  // Duplicate array once for seamless 0% -> -50% GPU marquee loop
-  const marqueePhotos = [...EVENT_PHOTO_HIGHLIGHTS, ...EVENT_PHOTO_HIGHLIGHTS]
 
   return (
     <section
@@ -121,7 +122,9 @@ export function EventsSection({ lang }: EventsSectionProps) {
                         <>
                           <img
                             src={item.coverImage}
-                            alt={item.title[lang]}
+                            alt={`${item.outlet[lang]} — ${item.title[lang]}`}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#121217] via-[#121217]/20 to-black/30" />
@@ -167,21 +170,21 @@ export function EventsSection({ lang }: EventsSectionProps) {
                       </div>
                     </div>
 
-                    {/* Card Copy & External Link Cue */}
+                    {/* Card Copy & External Link Cue (Full untruncated titles & complete summaries) */}
                     <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between gap-6 relative z-20">
                       <div>
                         <p className="text-[12.5px] font-medium text-[#C8C8D0] mb-2">
                           {item.outlet[lang]}
                         </p>
-                        <h4 className="text-[20px] sm:text-[22px] font-bold text-[#F5F5F7] leading-snug group-hover:text-[#FDBB41] transition-colors line-clamp-2">
+                        <h4 className="text-[20px] sm:text-[22px] font-bold text-[#F5F5F7] leading-snug group-hover:text-[#FDBB41] transition-colors">
                           {item.title[lang]}
                         </h4>
-                        <p className="mt-3.5 text-[14.5px] sm:text-[15px] text-[#E4E4E7] leading-relaxed whitespace-pre-line line-clamp-4">
+                        <p className="mt-3.5 text-[14.5px] sm:text-[15px] text-[#E4E4E7] leading-relaxed">
                           {item.summary[lang]}
                         </p>
                       </div>
 
-                      <div className="pt-5 border-t border-white/[0.08] flex items-center justify-between text-[14px] font-semibold text-[#FDBB41]">
+                      <div className="pt-5 border-t border-white/[0.08] flex items-center justify-between text-[14px] font-semibold text-[#FDBB41] min-h-[44px]">
                         <span>{item.ctaLabel[lang]}</span>
                         <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#FDBB41]/12 group-hover:bg-[#FDBB41] text-[#FDBB41] group-hover:text-[#060608] border border-[#FDBB41]/35 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                           <ArrowUpRight className="w-4 h-4" />
@@ -195,12 +198,12 @@ export function EventsSection({ lang }: EventsSectionProps) {
           })}
         </div>
 
-        {/* Archive Small Cards Grid (Rendered automatically when >2 items are published in Google Sheet) */}
+        {/* Archive Small Cards Grid (Rendered automatically when >2 items are published) */}
         {archiveMedia.length > 0 && (
           <div id="media-archive-grid" className="mt-10 pt-8 border-t border-white/[0.06]">
-            <p className="font-mono-tech text-[11.5px] tracking-[0.14em] uppercase text-[#C8C8D0] mb-5">
+            <h3 className="font-mono-tech text-[12px] tracking-[0.14em] uppercase text-[#C8C8D0] mb-5">
               {copy.archiveTitle}
-            </p>
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {archiveMedia.map((item) => {
                 const isVideo = item.type === 'video'
@@ -212,12 +215,14 @@ export function EventsSection({ lang }: EventsSectionProps) {
                     rel="noopener noreferrer"
                     className="group flex flex-col rounded-2xl bg-[#111116] border border-white/[0.08] hover:border-[#FDBB41]/45 overflow-hidden transition-colors duration-300"
                   >
-                    <div className="relative h-36 bg-[#0B0B10] overflow-hidden border-b border-white/[0.06]">
+                    <div className="relative h-40 bg-[#0B0B10] overflow-hidden border-b border-white/[0.06]">
                       {item.coverImage ? (
                         <>
                           <img
                             src={item.coverImage}
-                            alt={item.title[lang]}
+                            alt={`${item.outlet[lang]} — ${item.title[lang]}`}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#111116]/90 via-transparent to-black/25" />
@@ -243,16 +248,19 @@ export function EventsSection({ lang }: EventsSectionProps) {
                         </span>
                       </div>
                     </div>
-                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                    <div className="p-5 flex-1 flex flex-col justify-between gap-3">
                       <div>
-                        <p className="text-[11px] text-[#B8B8C2] mb-1 truncate">
+                        <p className="text-[11px] text-[#B8B8C2] mb-1">
                           {item.outlet[lang]}
                         </p>
-                        <h5 className="text-[15px] font-bold text-[#F5F5F7] group-hover:text-[#FDBB41] transition-colors line-clamp-2 leading-snug">
+                        <h4 className="text-[15.5px] font-bold text-[#F5F5F7] group-hover:text-[#FDBB41] transition-colors leading-snug">
                           {item.title[lang]}
-                        </h5>
+                        </h4>
+                        <p className="mt-2 text-[13px] text-[#C8C8D0] leading-relaxed">
+                          {item.summary[lang]}
+                        </p>
                       </div>
-                      <div className="flex items-center justify-between text-[12px] font-semibold text-[#FDBB41] pt-2 border-t border-white/[0.06]">
+                      <div className="flex items-center justify-between text-[12px] font-semibold text-[#FDBB41] pt-3 border-t border-white/[0.06] min-h-[36px]">
                         <span>{item.ctaLabel[lang]}</span>
                         <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>
@@ -294,51 +302,21 @@ export function EventsSection({ lang }: EventsSectionProps) {
           <div className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-24 z-10 bg-gradient-to-l from-[#07070A] to-transparent" />
 
           <div className="cinema-marquee-track gap-5 px-5 sm:px-8">
-            {marqueePhotos.map((shot, idx) => (
-              <figure
-                key={`${shot.id}-${idx}`}
-                className="relative w-[300px] sm:w-[400px] h-[240px] sm:h-[275px] rounded-2xl overflow-hidden surface-card flex-shrink-0 group transition-transform duration-500 ease-out hover:-translate-y-1.5 mr-5"
-              >
-                {shot.image ? (
-                  <>
-                    <img
-                      src={shot.image}
-                      alt={shot.caption[lang]}
-                      className={`w-full h-full object-cover ${shot.focalClass ?? 'object-center'} transition-transform duration-700 ease-out group-hover:scale-105`}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#060608]/95 via-[#060608]/30 to-transparent" />
-                  </>
-                ) : (
-                  <div className="w-full h-full bg-[radial-gradient(circle_at_85%_18%,rgba(253,187,65,0.12),transparent_55%),linear-gradient(150deg,#16161D_0%,#0B0B10_100%)] flex flex-col justify-between p-6">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-[12px] font-bold text-[#FDBB41] bg-[#FDBB41]/12 border border-[#FDBB41]/30 rounded-full px-3 py-0.5">
-                        {shot.index}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-mono-tech text-[#B8B8C2]">
-                        <Camera className="w-3.5 h-3.5 text-[#FDBB41]/80" />
-                        <span>{copy.photoSlotHint}</span>
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-center my-auto">
-                      <span className="font-mono-tech text-[68px] font-bold leading-none text-white/[0.08] select-none transition-transform duration-500 group-hover:scale-105">
-                        {shot.index}
-                      </span>
-                    </div>
-
-                    <div className="h-8" />
-                  </div>
-                )}
-
-                <figcaption className="absolute bottom-4 left-5 right-5">
-                  <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-[#FDBB41] mb-0.5">
-                    {shot.tag[lang]}
-                  </p>
-                  <p className="text-[13px] font-medium text-[#F5F5F7] truncate">
-                    {shot.caption[lang]}
-                  </p>
-                </figcaption>
-              </figure>
+            {EVENT_PHOTO_HIGHLIGHTS.map((shot) => (
+              <EventMarqueeFigure
+                key={`${shot.id}-primary`}
+                shot={shot}
+                lang={lang}
+                isDuplicate={false}
+              />
+            ))}
+            {EVENT_PHOTO_HIGHLIGHTS.map((shot) => (
+              <EventMarqueeFigure
+                key={`${shot.id}-loop`}
+                shot={shot}
+                lang={lang}
+                isDuplicate={true}
+              />
             ))}
           </div>
         </div>

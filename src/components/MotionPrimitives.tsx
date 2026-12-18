@@ -107,6 +107,7 @@ interface ScrollLitTextProps {
   highlightSubstrings?: string[]
   className?: string
   splitByWord?: boolean
+  as?: 'p' | 'h2'
 }
 
 function LitToken({
@@ -136,8 +137,9 @@ export function ScrollLitText({
   highlightSubstrings = [],
   className = '',
   splitByWord = false,
+  as = 'p',
 }: ScrollLitTextProps) {
-  const containerRef = useRef<HTMLParagraphElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start 0.88', 'end 0.42'],
@@ -174,23 +176,26 @@ export function ScrollLitText({
   }
 
   const total = Math.max(1, rawTokens.length)
+  const Tag = as
 
   return (
-    <p ref={containerRef} className={className}>
-      {rawTokens.map((token, i) => {
-        const start = (i / total) * 0.82
-        const end = Math.min(1, start + Math.max(0.14, 1.8 / total))
-        return (
-          <LitToken
-            key={`${i}-${token}`}
-            token={token}
-            range={[start, end]}
-            progress={smoothProgress}
-            isHighlight={highlightMask[i]}
-          />
-        )
-      })}
-    </p>
+    <div ref={containerRef}>
+      <Tag className={className}>
+        {rawTokens.map((token, i) => {
+          const start = (i / total) * 0.82
+          const end = Math.min(1, start + Math.max(0.14, 1.8 / total))
+          return (
+            <LitToken
+              key={`${i}-${token}`}
+              token={token}
+              range={[start, end]}
+              progress={smoothProgress}
+              isHighlight={highlightMask[i]}
+            />
+          )
+        })}
+      </Tag>
+    </div>
   )
 }
 

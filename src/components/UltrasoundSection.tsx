@@ -12,10 +12,15 @@ import {
   useSpring,
   useInView,
 } from 'framer-motion'
-import { MoveVertical } from 'lucide-react'
+import { MoveVertical, Check } from 'lucide-react'
 import { IMAGES } from '../assets'
 import { COPY, type Lang } from '../data/content'
-import { SectionHeader, APPLE_EASE } from './MotionPrimitives'
+import {
+  SectionHeader,
+  SpotlightCard,
+  MaskedReveal,
+  APPLE_EASE,
+} from './MotionPrimitives'
 
 interface UltrasoundSectionProps {
   lang: Lang
@@ -47,7 +52,6 @@ export function UltrasoundSection({ lang }: UltrasoundSectionProps) {
     const durationMs = 2200
     const startTs = performance.now() + startDelayMs
 
-    // Keyframes: 52 -> 24 -> 76 -> 50
     const easeInOutSine = (x: number) => -(Math.cos(Math.PI * x) - 1) / 2
 
     const tick = (now: number) => {
@@ -91,7 +95,6 @@ export function UltrasoundSection({ lang }: UltrasoundSectionProps) {
     return () => mq.removeEventListener('change', sync)
   }, [])
 
-  // Spring-damped scroll expansion on the comparator container + live photo parallax (desktop only)
   const { scrollYProgress: sectionProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start'],
@@ -189,13 +192,13 @@ export function UltrasoundSection({ lang }: UltrasoundSectionProps) {
                 <p className="text-[13px] text-[#C8C8D0] mt-1">{t.compareHint}</p>
               </div>
 
-              {/* Quick view presets */}
+              {/* Quick view presets (>=44px tap height) */}
               <div className="flex items-center gap-1.5 self-start sm:self-auto">
                 <button
                   id="us-preset-injured"
                   type="button"
                   onClick={() => handlePreset(90)}
-                  className={`px-3 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                     splitPos >= 80
                       ? 'bg-[#FDBB41] text-[#060608]'
                       : 'bg-white/[0.06] text-[#E4E4E7] hover:text-[#F5F5F7]'
@@ -207,7 +210,7 @@ export function UltrasoundSection({ lang }: UltrasoundSectionProps) {
                   id="us-preset-split"
                   type="button"
                   onClick={() => handlePreset(50)}
-                  className={`px-3 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                     Math.abs(splitPos - 50) <= 5
                       ? 'bg-[#FDBB41] text-[#060608]'
                       : 'bg-white/[0.06] text-[#E4E4E7] hover:text-[#F5F5F7]'
@@ -219,7 +222,7 @@ export function UltrasoundSection({ lang }: UltrasoundSectionProps) {
                   id="us-preset-healthy"
                   type="button"
                   onClick={() => handlePreset(10)}
-                  className={`px-3 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-3.5 py-2 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                     splitPos <= 20
                       ? 'bg-[#FDBB41] text-[#060608]'
                       : 'bg-white/[0.06] text-[#E4E4E7] hover:text-[#F5F5F7]'
@@ -253,6 +256,10 @@ export function UltrasoundSection({ lang }: UltrasoundSectionProps) {
                 <img
                   src={IMAGES.ultrasoundHealthyElbow}
                   alt={t.rightLabel}
+                  width={379}
+                  height={247}
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
                   draggable={false}
                 />
@@ -265,6 +272,10 @@ export function UltrasoundSection({ lang }: UltrasoundSectionProps) {
                   <img
                     src={IMAGES.ultrasoundTennisElbow}
                     alt={t.leftLabel}
+                    width={1200}
+                    height={779}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center"
                     draggable={false}
                   />
@@ -368,6 +379,10 @@ export function UltrasoundSection({ lang }: UltrasoundSectionProps) {
               transition={{ duration: 1.1, ease: APPLE_EASE }}
               src={IMAGES.ultrasoundScan}
               alt={t.livePhotoLabel}
+              width={1000}
+              height={1274}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-[50%_15%] lg:object-[50%_20%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#060608] via-[#060608]/30 to-transparent" />
@@ -385,34 +400,89 @@ export function UltrasoundSection({ lang }: UltrasoundSectionProps) {
           </motion.div>
         </div>
 
-        {/* 4 Clinical Advantages — Hairline draw + staggered spec reveal */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14 pt-6">
-          {t.features.map((feat, idx) => (
+        {/* MSK Diagnostic Ultrasound vs Therapeutic Electro-Ultrasound Comparison */}
+        <div className="mt-14 pt-12 border-t border-white/[0.08]">
+          <MaskedReveal>
+            <h3 className="text-[22px] sm:text-[26px] font-bold text-[#F5F5F7] mb-6">
+              {t.diffTitle}
+            </h3>
+          </MaskedReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {([t.comparison.msk, t.comparison.therapeutic] as const).map((col, idx) => (
+              <SpotlightCard
+                key={col.title}
+                className={`surface-card rounded-[28px] p-6 sm:p-7 ${
+                  idx === 0 ? 'border-[#FDBB41]/30' : ''
+                }`}
+              >
+                <div className="relative z-20 space-y-4">
+                  <span
+                    className={`inline-block font-mono-tech text-[11px] tracking-[0.14em] uppercase px-3 py-1 rounded-full border ${
+                      idx === 0
+                        ? 'bg-[#FDBB41]/15 text-[#FDBB41] border-[#FDBB41]/35'
+                        : 'bg-white/[0.05] text-[#C8C8D0] border-white/[0.12]'
+                    }`}
+                  >
+                    {col.badge}
+                  </span>
+                  <h4 className="text-[19px] sm:text-[21px] font-bold text-[#F5F5F7]">
+                    {col.title}
+                  </h4>
+                  <ul className="space-y-2.5 pt-2 border-t border-white/[0.07]">
+                    {col.points.map((pt) => (
+                      <li
+                        key={pt}
+                        className="flex items-start gap-2.5 text-[14px] text-[#E4E4E7] leading-relaxed"
+                      >
+                        <span className="mt-1 flex-shrink-0 w-4 h-4 rounded-full bg-[#FDBB41]/15 flex items-center justify-center">
+                          <Check className="w-2.5 h-2.5 text-[#FDBB41]" strokeWidth={3} />
+                        </span>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+
+        {/* 3 Balanced Clinical Guidance Columns: Helpful Cases / Not Needed / Limitations */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 mt-12">
+          {t.guidanceCards.map((block, idx) => (
             <motion.div
-              key={feat.num}
+              key={block.num}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.6, delay: idx * 0.1, ease: APPLE_EASE }}
               className="pt-6 relative"
             >
-              {/* Animated precision hairline draw */}
               <motion.div
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.4 }}
+                viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.7, delay: idx * 0.1, ease: APPLE_EASE }}
                 className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-[#FDBB41]/70 via-white/15 to-transparent origin-left"
               />
-              <p className="font-mono-tech text-[13px] text-[#FDBB41] mb-3">
-                {feat.num}
+              <p className="font-mono-tech text-[13px] text-[#FDBB41] mb-2">
+                {block.num}
               </p>
-              <h4 className="text-[18px] font-semibold text-[#F5F5F7] mb-2">
-                {feat.title}
+              <h4 className="text-[18px] font-semibold text-[#F5F5F7] mb-3">
+                {block.title}
               </h4>
-              <p className="text-[14px] text-[#E4E4E7] leading-relaxed">
-                {feat.desc}
-              </p>
+              <ul className="space-y-2.5">
+                {block.items.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-[14px] text-[#E4E4E7] leading-relaxed"
+                  >
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#FDBB41] shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           ))}
         </div>

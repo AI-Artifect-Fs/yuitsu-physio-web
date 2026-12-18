@@ -1,11 +1,13 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 import {
   MapPin,
   Clock,
-  ExternalLink,
+  Navigation,
   Phone,
   ArrowUpRight,
+  Lock,
+  Unlock,
 } from 'lucide-react'
 import {
   InstagramIcon,
@@ -20,6 +22,7 @@ import {
   CLINIC_INSTAGRAM_URL,
   CLINIC_FACEBOOK_URL,
   GOOGLE_MAPS_URL,
+  GOOGLE_MAPS_EMBED_URL,
   buildWhatsAppUrl,
 } from '../data/content'
 import {
@@ -27,6 +30,7 @@ import {
   SpotlightCard,
   APPLE_EASE,
 } from './MotionPrimitives'
+import { trackClinicEvent } from '../utils/analytics'
 
 interface BookingSectionProps {
   lang: Lang
@@ -36,6 +40,7 @@ export function BookingSection({ lang }: BookingSectionProps) {
   const t = COPY[lang].booking
   const d = t.directCard
   const sectionRef = useRef<HTMLElement>(null)
+  const [mapInteractive, setMapInteractive] = useState(false)
 
   // Scroll-scrubbed expanding warm-yellow studio light halo behind the closing chapter
   const { scrollYProgress } = useScroll({
@@ -62,6 +67,8 @@ export function BookingSection({ lang }: BookingSectionProps) {
       handle: d.tiles.whatsapp.handle,
       caption: d.tiles.whatsapp.caption,
       monoHandle: true,
+      track: () => trackClinicEvent('whatsapp_click', { location: 'booking_tile' }),
+      dataTrack: 'whatsapp_booking',
     },
     {
       id: 'channel-tile-phone',
@@ -72,6 +79,8 @@ export function BookingSection({ lang }: BookingSectionProps) {
       handle: d.tiles.phone.handle,
       caption: d.tiles.phone.caption,
       monoHandle: true,
+      track: () => trackClinicEvent('phone_click', { location: 'booking_tile' }),
+      dataTrack: 'phone_call',
     },
     {
       id: 'channel-tile-instagram',
@@ -82,6 +91,8 @@ export function BookingSection({ lang }: BookingSectionProps) {
       handle: d.tiles.instagram.handle,
       caption: d.tiles.instagram.caption,
       monoHandle: false,
+      track: undefined,
+      dataTrack: undefined,
     },
     {
       id: 'channel-tile-facebook',
@@ -92,6 +103,8 @@ export function BookingSection({ lang }: BookingSectionProps) {
       handle: d.tiles.facebook.handle,
       caption: d.tiles.facebook.caption,
       monoHandle: false,
+      track: undefined,
+      dataTrack: undefined,
     },
   ]
 
@@ -116,9 +129,9 @@ export function BookingSection({ lang }: BookingSectionProps) {
           className="mb-14"
         />
 
-        {/* Balanced Dual-Column Apple Minimalist Layout (Location + Direct Channel Grid) */}
+        {/* Dual-Column Minimalist Layout (Location + Hours + Interactive Scroll-Safe Map | Direct WhatsApp/Phone Card) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch max-w-[680px] mx-auto lg:max-w-none">
-          {/* Left: TST Clinic Reception, Address, Maps & Opening Hours */}
+          {/* Left: TST Clinic Reception, Address, Full Opening Hours (incl. Sun/PH), and Exact-Address Google Map */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -128,7 +141,7 @@ export function BookingSection({ lang }: BookingSectionProps) {
           >
             <SpotlightCard className="surface-card rounded-[28px] flex flex-col justify-between h-full">
               {/* Clinic photo header */}
-              <div className="relative h-60 sm:h-68 overflow-hidden">
+              <div className="relative h-56 sm:h-64 overflow-hidden">
                 <motion.img
                   initial={{ scale: 1.08 }}
                   whileInView={{ scale: 1 }}
@@ -136,6 +149,10 @@ export function BookingSection({ lang }: BookingSectionProps) {
                   transition={{ duration: 1.0, ease: APPLE_EASE }}
                   src={IMAGES.clinicReception}
                   alt={t.addressLine1}
+                  width={1400}
+                  height={1055}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#121217] via-[#121217]/30 to-transparent" />
@@ -149,47 +166,110 @@ export function BookingSection({ lang }: BookingSectionProps) {
                 </div>
               </div>
 
-              {/* Address & Hours */}
-              <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between gap-6 relative z-20">
-                <div className="space-y-6">
+              {/* Address, Hours & Exact-Address Map */}
+              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6 relative z-20">
+                <div className="space-y-5">
                   <div className="flex items-start gap-3.5">
                     <MapPin className="w-5 h-5 text-[#FDBB41] mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#B8B8C2] mb-1.5">
+                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#B8B8C2] mb-1">
                         {t.addressLabel}
                       </p>
-                      <p className="text-[16px] font-semibold text-[#F5F5F7]">
+                      <p className="text-[15.5px] font-semibold text-[#F5F5F7]">
                         {t.addressLine1}
                       </p>
-                      <p className="text-[13.5px] text-[#E4E4E7] mt-1">
+                      <p className="text-[13px] text-[#E4E4E7] mt-1">
                         {t.addressLine2}
                       </p>
-                      <a
-                        id="google-maps-link"
-                        href={GOOGLE_MAPS_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#FDBB41] hover:text-[#FCD277] mt-3 transition-colors"
-                      >
-                        <span>{t.mapsCta}</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5 pt-6 border-t border-white/[0.08]">
+                  {/* Full Weekly Schedule incl. Sun & Public Holidays [Pending] */}
+                  <div className="flex items-start gap-3.5 pt-5 border-t border-white/[0.08]">
                     <Clock className="w-5 h-5 text-[#FDBB41] mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#B8B8C2] mb-1.5">
+                    <div className="w-full space-y-2">
+                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#B8B8C2]">
                         {t.hoursLabel}
                       </p>
-                      <p className="text-[16px] font-semibold text-[#F5F5F7]">
-                        {t.hoursPrimary}
-                      </p>
-                      <p className="text-[14.5px] font-medium text-[#F4F4F6] mt-1">
-                        {t.hoursSaturday}
-                      </p>
+                      {t.hoursRows.map((row) => (
+                        <div
+                          key={row.day}
+                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 text-[13.5px]"
+                        >
+                          <span className="font-medium text-[#D4D4DC]">{row.day}</span>
+                          <span
+                            className={`font-semibold ${
+                              row.time.includes('[')
+                                ? 'text-[#FDBB41]'
+                                : 'text-[#F5F5F7]'
+                            }`}
+                          >
+                            {row.time}
+                          </span>
+                        </div>
+                      ))}
                     </div>
+                  </div>
+
+                  {/* Scroll-Safe Exact-Address Embedded Google Map (No clinic name pin, no reviews) */}
+                  <div className="pt-5 border-t border-white/[0.08] space-y-3">
+                    <div className="relative rounded-2xl overflow-hidden border border-white/[0.1] bg-[#0B0B10] aspect-[16/10]">
+                      <iframe
+                        id="clinic-google-map-embed"
+                        title={t.mapTitle}
+                        src={GOOGLE_MAPS_EMBED_URL}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        className={`w-full h-full border-0 transition-all duration-300 ${
+                          mapInteractive
+                            ? 'pointer-events-auto grayscale-[18%] contrast-105'
+                            : 'pointer-events-none grayscale-[35%] brightness-90'
+                        }`}
+                      />
+
+                      {/* Mobile scroll-safety overlay: prevents embedded map from hijacking touch scroll */}
+                      {!mapInteractive ? (
+                        <button
+                          id="map-enable-interaction-btn"
+                          type="button"
+                          onClick={() => setMapInteractive(true)}
+                          className="absolute inset-0 bg-[#060608]/35 hover:bg-[#060608]/20 transition-colors flex flex-col items-center justify-center p-4 text-center cursor-pointer"
+                        >
+                          <span className="inline-flex items-center gap-2 rounded-full bg-[#09090D]/90 border border-[#FDBB41]/55 text-[#FDBB41] text-[12.5px] font-semibold px-4 min-h-[44px] shadow-xl backdrop-blur-md">
+                            <Unlock className="w-3.5 h-3.5" />
+                            <span>{t.mapInteractEnable}</span>
+                          </span>
+                          <span className="mt-2 text-[11px] text-[#E4E4E7] bg-[#060608]/80 px-2.5 py-0.5 rounded-full">
+                            {t.mapInteractHint}
+                          </span>
+                        </button>
+                      ) : (
+                        <button
+                          id="map-lock-interaction-btn"
+                          type="button"
+                          onClick={() => setMapInteractive(false)}
+                          className="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#09090D]/90 border border-white/[0.18] text-[#F5F5F7] text-[11px] font-medium px-3 min-h-[36px] shadow-lg backdrop-blur-md cursor-pointer"
+                        >
+                          <Lock className="w-3 h-3 text-[#FDBB41]" />
+                          <span>{t.mapInteractLock}</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <a
+                      id="google-maps-link"
+                      href={GOOGLE_MAPS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track="maps_directions"
+                      onClick={() =>
+                        trackClinicEvent('maps_directions_click', { location: 'booking' })
+                      }
+                      className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-white/[0.07] hover:bg-[#FDBB41] border border-white/[0.14] hover:border-transparent text-[#FDBB41] hover:text-[#060608] text-[13.5px] font-semibold px-5 py-2.5 transition-colors"
+                    >
+                      <Navigation className="w-4 h-4" />
+                      <span>{t.mapsCta}</span>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -222,10 +302,12 @@ export function BookingSection({ lang }: BookingSectionProps) {
                   href={bookWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track="whatsapp_booking"
+                  onClick={() => trackClinicEvent('whatsapp_click', { location: 'booking_primary' })}
                   whileHover={{ scale: 1.012, y: -1 }}
                   whileTap={{ scale: 0.988 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 24 }}
-                  className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FDBB41] hover:bg-[#FCD277] text-[#060608] font-bold text-[16px] py-4 px-7 transition-colors duration-200 shadow-[0_14px_40px_-10px_rgba(253,187,65,0.5)] mb-6"
+                  className="w-full min-h-[52px] inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FDBB41] hover:bg-[#FCD277] text-[#060608] font-bold text-[16px] py-4 px-7 transition-colors duration-200 shadow-[0_14px_40px_-10px_rgba(253,187,65,0.5)] mb-6"
                 >
                   <WhatsAppIcon className="w-5 h-5" />
                   <span>{d.bookCta}</span>
@@ -243,6 +325,8 @@ export function BookingSection({ lang }: BookingSectionProps) {
                         href={tile.href}
                         target={tile.external ? '_blank' : undefined}
                         rel={tile.external ? 'noopener noreferrer' : undefined}
+                        data-track={tile.dataTrack}
+                        onClick={tile.track}
                         whileHover={{ y: -3 }}
                         whileTap={{ scale: 0.985 }}
                         transition={{ type: 'spring', stiffness: 360, damping: 24 }}
@@ -300,6 +384,10 @@ export function BookingSection({ lang }: BookingSectionProps) {
                   <img
                     src={IMAGES.igQr}
                     alt="@YUITSU_PHYSIO Instagram QR Code"
+                    width={480}
+                    height={475}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain"
                   />
                 </motion.a>
