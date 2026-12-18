@@ -18,11 +18,9 @@ interface NavbarProps {
 
 const SECTION_IDS = [
   'philosophy',
-  'ultrasound',
   'sports-rehab',
   'team',
   'pricing',
-  'knowledge',
   'events',
   'faq',
   'booking',

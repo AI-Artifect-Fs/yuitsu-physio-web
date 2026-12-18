@@ -5,12 +5,10 @@ export type Lang = 'zh' | 'en'
 export const CLINIC_WHATSAPP_NUMBER = '85294549211'
 export const CLINIC_WHATSAPP_DISPLAY = '+852 9454 9211'
 export const CLINIC_INSTAGRAM_URL = 'https://www.instagram.com/yuitsu_physio/'
-// Unconfirmed exact Facebook page handle; keep search query until clinic confirms official Page URL
 export const CLINIC_FACEBOOK_URL =
-  'https://www.facebook.com/search/pages/?q=%E5%A4%95%E4%B8%80%E7%89%A9%E7%90%86%E6%B2%BB%E7%99%82%20YUITSU%20PHYSIO'
+  'https://www.facebook.com/p/%E5%A4%95%E4%B8%80%E7%89%A9%E7%90%86%E6%B2%BB%E7%99%82-Yuitsu-Physio-100087416420884/'
 
-// Exact confirmed street address used for map pin & route directions (never search by clinic name to avoid unrelated pins or review cards)
-export const CLINIC_MAP_ADDRESS_QUERY = '九龍尖沙咀麼地道1-3號德拓大廈'
+export const CLINIC_MAP_ADDRESS_QUERY = '夕一脊椎及運動物理治療中心'
 export const GOOGLE_MAPS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(CLINIC_MAP_ADDRESS_QUERY)}`
 export const GOOGLE_MAPS_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(CLINIC_MAP_ADDRESS_QUERY)}&t=&z=17&ie=UTF8&iwloc=&output=embed`
 
@@ -134,10 +132,8 @@ export const COPY = {
     brandEn: 'Yuitsu Spine & Sports Physiotherapy Centre',
     nav: [
       { id: 'philosophy', label: '治療選項' },
-      { id: 'ultrasound', label: '超聲波評估' },
       { id: 'team', label: '醫療團隊' },
       { id: 'pricing', label: '收費與流程' },
-      { id: 'knowledge', label: '復康知識' },
       { id: 'events', label: '訪問與花絮' },
       { id: 'booking', label: '預約及地址' },
     ],
@@ -150,11 +146,11 @@ export const COPY = {
       headlineLine2: '尖沙咀物理治療與運動復康。',
       quote: '「我哋診所治療嘅理念，唔係腳痛醫腳，而係治標又治本。」',
       subcopy:
-        '結合代表隊隨隊臨床經驗、實時肌肉骨骼超聲波評估與目標導向運動復康訓練，有系統地釐清痛症成因、訂立明確治療方向，並協助您逐步恢復安全活動能力。',
-      primaryCta: 'WhatsApp 預約評估',
+        '結合代表隊隨隊臨床經驗、專業物理治療與目標導向運動復康訓練，有系統地釐清痛症成因、訂立明確治療方向，並協助您逐步恢復安全活動能力。',
+      primaryCta: 'WhatsApp 預約及查詢',
       secondaryCta: '了解治療選項及收費',
       defaultWaMsg:
-        '你好，我想查詢及預約夕一脊椎及運動物理治療中心的評估時段。',
+        '你好，我想查詢及預約夕一脊椎及運動物理治療中心的時段。',
       facts: [
         { label: '核心據點', value: '尖沙咀麼地道德拓大廈 6 樓全層' },
         { label: '單次收費標準', value: '物理治療 $1,200｜運動復康 $700' },
@@ -211,7 +207,7 @@ export const COPY = {
       treatmentsEyebrow: 'TREATMENT MODALITIES · 診所治療選項',
       treatmentsTitle: '因應個人評估狀況配搭合適治療方案',
       treatmentsSub:
-        '物理治療師會根據您的傷患階段及身體反應，靈活配搭以下治療方法（超聲波檢查與物理治療儀器均不另收費）；實際選用項目須經現場專業判斷而定。',
+        '物理治療師會根據您的傷患階段及身體反應，靈活配搭以下治療方法（物理治療儀器均不另收費）；實際選用項目須經現場專業判斷而定。',
       suitableLabel: '適合情況',
       processLabel: '過程簡介',
       notesLabel: '注意事項',
@@ -333,7 +329,7 @@ export const COPY = {
       ],
     },
     sportsRehab: {
-      chapter: '03 / 運動 × 物理治療',
+      chapter: '02 / 運動 × 物理治療',
       heading: '尖沙咀運動復康空間，\n不止為運動員而設。',
       subheading:
         '診所設有專屬復康運動空間，由註冊物理治療師與註冊運動治療師緊密協作——無論是準備重返賽場的運動員、長期受腰頸不適困擾的上班族，或是希望維持肌力平衡的長者，均能按步進行個人化訓練。',
@@ -360,7 +356,7 @@ export const COPY = {
       ],
     },
     team: {
-      chapter: '04 / 臨床醫療團隊',
+      chapter: '03 / 臨床醫療團隊',
       heading: '代表隊級臨床經驗，\n團隊協作分工清晰。',
       subheading:
         '結合服務香港足球代表隊、香港柔道代表隊及英國職業球會的臨床與場邊醫療經驗，為每位客人提供連貫跟進。',
@@ -391,7 +387,7 @@ export const COPY = {
       ],
     },
     pricing: {
-      chapter: '05 / 收費標準及首次就診流程',
+      chapter: '04 / 收費標準及首次就診流程',
       heading: '單次按節收費，\n清晰透明。',
       subheading:
         '單次按節收費、明碼實價。治療前治療師會先清楚說明評估安排與建議方案，讓您安心專注於恢復過程。',
@@ -404,10 +400,10 @@ export const COPY = {
           unit: 'HKD / 單次收費',
           duration: '治療時長：約 45–60 分鐘',
           summary:
-            '包含全面臨床問診與理學評估、按需要配合之肌肉骨骼超聲波評估、針對性治療（手法、筋膜釋放、動態拔罐、針灸或儀器治療），以及居家運動指導。',
+            '包含全面臨床問診與理學評估、針對性治療（手法治療、筋膜釋放、動態拔罐、針灸或儀器治療），以及居家運動指導。',
           highlights: [
             '約 45–60 分鐘一對一專人跟進',
-            '肌肉骨骼超聲波及物理治療儀器不另收費',
+            '物理治療儀器不另收費',
             '單次收費，清晰列明每次療程安排',
             '可提供香港註冊物理治療師正式收據',
           ],
@@ -435,13 +431,13 @@ export const COPY = {
       feeGuarantees: [
         { label: '物理治療（約 45–60 分鐘）', value: 'HK$1,200 / 次' },
         { label: '運動復康及功能性訓練（約 45–60 分鐘）', value: 'HK$700 / 次' },
-        { label: '超聲波／物理儀器收費', value: '不另收費（已包含於合適療程內）' },
+        { label: '物理儀器治療收費', value: '不另收費（已包含於合適療程內）' },
         { label: '收費模式', value: '單次按節收費，清晰透明' },
       ],
     },
     firstVisit: {
       eyebrow: 'FIRST VISIT JOURNEY · 首次就診流程',
-      title: '由預約到跟進，首次到診 7 個清晰步驟',
+      title: '由預約到跟進，首次到診 6 個清晰步驟',
       sub: '透過 WhatsApp 或電話即可輕鬆查詢及預約，讓您在到診前已清楚收費、轉介要求及當日安排。',
       steps: [
         {
@@ -461,28 +457,23 @@ export const COPY = {
         },
         {
           num: '04',
-          title: '超聲波評估（如適用）',
-          desc: '如臨床評估懷疑淺層肌腱、韌帶或滑囊積液，可即時配搭肌肉骨骼超聲波觀察（不另收費）。',
-        },
-        {
-          num: '05',
           title: '即時針對性治療',
           desc: '因應當日評估結果進行合適的手法治療、筋膜釋放、動態拔罐、針灸或儀器治療以紓緩不適。',
         },
         {
-          num: '06',
+          num: '05',
           title: '居家運動教學',
           desc: '現場示範並核對 2–4 個安全易做的居家練習動作，協助您在兩次到診之間穩步銜接。',
         },
         {
-          num: '07',
+          num: '06',
           title: '商討覆診安排',
           desc: '按進度目標共同商討下次覆診時間或是否適合銜接運動復康訓練；單次收費，彈性安排。',
         },
       ],
     },
     events: {
-      chapter: '07 / 受邀訪問與活動花絮',
+      chapter: '05 / 受邀訪問與活動花絮',
       heading: '走進媒體與賽事現場，\n分享實證物理治療。',
       subheading:
         '收錄診所受邀媒體專訪、教學影片及代表隊隨隊醫療實況紀錄。',
@@ -497,7 +488,7 @@ export const COPY = {
       photosSub: '香港足球代表隊、香港柔道代表隊及各項賽事現場支援紀錄（滑鼠移上可暫停瀏覽）。',
     },
     faq: {
-      chapter: '08 / 求診常見問題',
+      chapter: '06 / 求診常見問題',
       heading: '求診前常見疑問，\n為您預先解答。',
       subheading:
         '整理新症客人最常查詢的問題，包括轉介信規定、正式收據、明確收費、首次到診流程及開放時段。',
@@ -511,7 +502,7 @@ export const COPY = {
         },
         {
           q: '診所的收費及治療時間是怎樣的？',
-          a: '我們採用明碼實價單次收費：物理治療每次 HK$1,200、運動復康及功能性訓練每次 HK$700，治療或訓練時長均約 45–60 分鐘；過程中如臨床適用肌肉骨骼超聲波評估或物理治療儀器，均不另收費。',
+          a: '我們採用明碼實價單次收費：物理治療每次 HK$1,200、運動復康及功能性訓練每次 HK$700，治療或訓練時長均約 45–60 分鐘；過程中如臨床適用物理治療儀器，均不另收費。',
         },
         {
           q: '完成治療後會提供正式收據嗎？',
@@ -519,30 +510,30 @@ export const COPY = {
         },
         {
           q: '首次就診大概要預留多少時間？流程包含甚麼？',
-          a: '首次到診約預留 45–60 分鐘，流程順序為：查詢及確認轉介信 → 詳細問診與功能評估 → 按臨床需要配合肌肉骨骼超聲波檢查（不另收費） → 即時進行第一階段針對性治療 → 現場指導居家運動 → 商討後續覆診安排。',
+          a: '首次到診約預留 45–60 分鐘，流程順序為：查詢及確認轉介信 → 詳細問診與功能評估 → 即時進行第一階段針對性治療 → 現場指導居家運動 → 商討後續覆診安排。',
         },
         {
           q: '診所的開放時間是怎樣的？',
-          a: '診所採用全預約制：星期一至五中午 12:00 – 晚上 9:00、星期六早上 10:00 – 下午 3:00（15:00），星期日及公眾假期開放時段：[待診所確認]。歡迎隨時透過 WhatsApp 聯絡我們查詢及預約。',
+          a: '診所採用預約制：星期一至五中午 12:00 – 晚上 9:00、星期六早上 10:00 – 下午 3:00（15:00），星期日及公眾假期休息。歡迎隨時透過 WhatsApp 聯絡我們查詢及預約。',
         },
       ],
     },
     booking: {
-      chapter: '09 / 尖沙咀據點與預約',
-      heading: '尖沙咀麼地道據點，\n敬請預約評估。',
+      chapter: '07 / 尖沙咀據點與預約',
+      heading: '尖沙咀麼地道據點，\n歡迎查詢及預約。',
       subheading:
         '位於尖沙咀核心地段 K11 Art Mall 旁（德拓大廈 6 樓全層）。透過 WhatsApp 或電話即可輕鬆查詢及安排時段，無須填寫繁複網上表單。',
       badgeHours: '一至五 12–21｜六 10–15',
       addressLabel: '診所確實地址及交通',
       addressLine1: '九龍尖沙咀麼地道 1-3 號 德拓大廈 6 樓全層',
       addressLine2: 'K11 Art Mall 旁｜港鐵尖沙咀站 D2 出口步行約 2 分鐘',
-      hoursLabel: '開放時段（全預約制）',
+      hoursLabel: '開放時段（預約制）',
       hoursRows: [
-        { day: '星期一至五', time: '敬請預約｜中午 12:00 – 晚上 9:00' },
-        { day: '星期六', time: '敬請預約｜早上 10:00 – 下午 3:00（15:00）' },
-        { day: '星期日及公眾假期', time: '[待診所確認]' },
+        { day: '星期一至五', time: '中午 12:00 – 晚上 9:00（預約制）' },
+        { day: '星期六', time: '早上 10:00 – 下午 3:00（預約制）' },
+        { day: '星期日及公眾假期', time: '休息' },
       ],
-      mapTitle: '診所位置地圖（尖沙咀麼地道 1-3 號德拓大廈）',
+      mapTitle: '夕一脊椎及運動物理治療中心地圖（尖沙咀麼地道 1-3 號德拓大廈）',
       mapInteractEnable: '點擊啟用地圖拖曳縮放',
       mapInteractHint: '為免手機瀏覽時誤觸地圖阻擋頁面捲動，預設鎖定地圖操作',
       mapInteractLock: '鎖定地圖以便捲動頁面',
@@ -552,9 +543,9 @@ export const COPY = {
         title: '一鍵 WhatsApp 或電話預約',
         subtitle:
           '我們不設繁複自動表單。直接發送 WhatsApp 或致電診所熱線，即可了解收費、轉介安排及最新可預約時段。',
-        bookCta: 'WhatsApp 立即預約評估',
+        bookCta: 'WhatsApp 預約及查詢',
         bookMsg:
-          '你好！我想預約夕一脊椎及運動物理治療中心的評估，請問最近有哪些時段可安排？',
+          '你好！我想預約夕一脊椎及運動物理治療中心的時段，請問最近有哪些時間可安排？',
         inquireMsg:
           '你好！我想查詢夕一物理治療的收費（$1,200 物理治療 / $700 運動復康）及醫生轉介信安排。',
         qrTitle: '掃描追蹤官方 Instagram',
@@ -576,9 +567,9 @@ export const COPY = {
             caption: '復康知識短片與診所動態',
           },
           facebook: {
-            name: 'Facebook 搜尋',
-            handle: '夕一物理治療',
-            caption: '官方專頁連結 [待診所確認]',
+            name: 'Facebook',
+            handle: '夕一物理治療 Yuitsu Physio',
+            caption: '官方 Facebook 專頁',
           },
         },
       },
@@ -603,10 +594,8 @@ export const COPY = {
     brandEn: '夕一脊椎及運動物理治療中心',
     nav: [
       { id: 'philosophy', label: 'Treatments' },
-      { id: 'ultrasound', label: 'Ultrasound' },
       { id: 'team', label: 'Team' },
       { id: 'pricing', label: 'Fees & Flow' },
-      { id: 'knowledge', label: 'Knowledge' },
       { id: 'events', label: 'Media' },
       { id: 'booking', label: 'Book & Map' },
     ],
@@ -620,11 +609,11 @@ export const COPY = {
       quote:
         '“We don’t just chase where it hurts—we address the symptom and work toward the underlying cause.”',
       subcopy:
-        'Combining Hong Kong representative squad experience, real-time MSK ultrasound imaging, and goal-oriented exercise rehabilitation to guide structured assessment and safe recovery.',
-      primaryCta: 'Book Assessment on WhatsApp',
+        'Combining Hong Kong representative squad experience, hands-on physiotherapy, and goal-oriented exercise rehabilitation to guide structured assessment and safe recovery.',
+      primaryCta: 'Book via WhatsApp',
       secondaryCta: 'View Treatments & Fees',
       defaultWaMsg:
-        'Hello Yuitsu Physiotherapy, I would like to inquire about booking an assessment.',
+        'Hello Yuitsu Physiotherapy, I would like to inquire about booking an appointment.',
       facts: [
         { label: 'TST Location', value: '6/F, Yes & Right House, 1-3 Mody Rd' },
         { label: 'Single-Session Fees', value: 'Physio $1,200 · Sports Rehab $700' },
@@ -681,7 +670,7 @@ export const COPY = {
       treatmentsEyebrow: 'TREATMENT MODALITIES · CLINICAL OPTIONS',
       treatmentsTitle: 'Tailored Treatment Options Based on Assessment',
       treatmentsSub:
-        'Your practitioner selects and combines appropriate options below (MSK ultrasound & modalities carry no extra fee). Suitability is always confirmed after in-person clinical screening.',
+        'Your practitioner selects and combines appropriate options below (electro-physical modalities carry no extra fee). Suitability is always confirmed after in-person clinical screening.',
       suitableLabel: 'Best Suited For',
       processLabel: 'What Happens',
       notesLabel: 'Precautions',
@@ -808,7 +797,7 @@ export const COPY = {
       ],
     },
     sportsRehab: {
-      chapter: '03 / Exercise × Physiotherapy',
+      chapter: '02 / Exercise × Physiotherapy',
       heading: 'Sports rehabilitation in TST,\ndesigned for every body.',
       subheading:
         'Inside our dedicated clinic exercise space, Registered Physiotherapists and Sports Therapists collaborate seamlessly—supporting competitive athletes, desk workers managing persistent pain, and older adults maintaining balance and strength.',
@@ -840,7 +829,7 @@ export const COPY = {
       ],
     },
     team: {
-      chapter: '04 / Clinical Team',
+      chapter: '03 / Clinical Team',
       heading: 'National-team experience,\nclear team collaboration.',
       subheading:
         'Bringing pitchside and clinical rigor from the HK Representative Football Team, HK Judo Team, and UK clubs to Tsim Sha Tsui.',
@@ -872,7 +861,7 @@ export const COPY = {
       ],
     },
     pricing: {
-      chapter: '05 / Fees & First Visit Flow',
+      chapter: '04 / Fees & First Visit Flow',
       heading: 'Transparent single-session\nconsultation fees.',
       subheading:
         'Clear pay-per-visit pricing upfront. Your therapist explains your assessment plan and expected arrangement before every session.',
@@ -885,10 +874,10 @@ export const COPY = {
           unit: 'HKD / Session',
           duration: 'Duration: approx. 45–60 mins',
           summary:
-            'Includes clinical history & physical assessment, MSK ultrasound imaging when indicated, targeted treatment (manual therapy, myofascial release, dynamic cupping, acupuncture or modalities), and home exercises.',
+            'Includes clinical history & physical assessment, targeted treatment (manual therapy, myofascial release, dynamic cupping, acupuncture or modalities), and home exercises.',
           highlights: [
             'Approx. 45–60 mins one-on-one session',
-            'MSK ultrasound & physical modalities included at no extra fee',
+            'Electro-physical modalities included at no extra fee',
             'Clear single-session pricing with transparent treatment scope',
             'Official HK Registered Physiotherapist receipt provided',
           ],
@@ -916,12 +905,12 @@ export const COPY = {
       feeGuarantees: [
         { label: 'Physiotherapy (approx. 45–60 mins)', value: 'HK$1,200 / session' },
         { label: 'Sports Rehab & Functional Training (approx. 45–60 mins)', value: 'HK$700 / session' },
-        { label: 'MSK Ultrasound & Modalities', value: 'No extra charge' },
+        { label: 'Electro-Physical Modalities', value: 'No extra charge' },
         { label: 'Billing Structure', value: 'Clear pay-per-visit pricing' },
       ],
     },
     firstVisit: {
-      eyebrow: 'FIRST VISIT JOURNEY · 7 CLEAR STEPS',
+      eyebrow: 'FIRST VISIT JOURNEY · 6 CLEAR STEPS',
       title: 'What to Expect on Your First Visit',
       sub: 'Book easily via WhatsApp or phone so you know the exact fees, referral guidelines, and session plan before arriving.',
       steps: [
@@ -942,28 +931,23 @@ export const COPY = {
         },
         {
           num: '04',
-          title: 'MSK Ultrasound (If Indicated)',
-          desc: 'On-site dynamic soft-tissue imaging when helpful for superficial tendon/fluid clarity (no extra charge).',
-        },
-        {
-          num: '05',
           title: 'Immediate Treatment',
           desc: 'Targeted hands-on therapy, myofascial release, dynamic cupping, acupuncture, or modalities as appropriate.',
         },
         {
-          num: '06',
+          num: '05',
           title: 'Home Exercises',
           desc: 'Coached review of 2–4 safe home drills with clear form and safety precautions.',
         },
         {
-          num: '07',
+          num: '06',
           title: 'Follow-Up Plan',
           desc: 'Discuss next review timing or transition into Sports Rehab ($700) on a flexible pay-per-visit basis.',
         },
       ],
     },
     events: {
-      chapter: '07 / Media Interviews & Field Highlights',
+      chapter: '05 / Media Interviews & Field Highlights',
       heading: 'On air and pitchside,\nsharing evidence-based care.',
       subheading:
         'Featuring invited media articles, Instagram educational reels, and Hong Kong representative team pitchside highlights.',
@@ -978,7 +962,7 @@ export const COPY = {
       photosSub: 'Authentic pitchside support for HK Football and HK Judo teams (hover to pause).',
     },
     faq: {
-      chapter: '08 / Frequently Asked Questions',
+      chapter: '06 / Frequently Asked Questions',
       heading: 'Clear answers before\nyour first appointment.',
       subheading:
         'Everything new patients ask most—from Hong Kong doctor referrals and official receipts to confirmed single-session fees.',
@@ -992,7 +976,7 @@ export const COPY = {
         },
         {
           q: 'What are your treatment fees and session duration?',
-          a: 'We charge clear single-session fees: Physiotherapy is HK$1,200 per session and Sports Rehab & Functional Training is HK$700 per session, each lasting approx. 45–60 minutes. MSK ultrasound imaging and electro-physical modalities carry no extra fee.',
+          a: 'We charge clear single-session fees: Physiotherapy is HK$1,200 per session and Sports Rehab & Functional Training is HK$700 per session, each lasting approx. 45–60 minutes. Electro-physical modalities carry no extra fee.',
         },
         {
           q: 'Are official receipts issued after treatment?',
@@ -1000,16 +984,16 @@ export const COPY = {
         },
         {
           q: 'What happens during my first 45–60 minute visit?',
-          a: 'Your appointment follows 7 clear steps: Booking inquiry & referral check → Clinical & biomechanical assessment → MSK Ultrasound if clinically indicated (no extra fee) → Immediate targeted relief treatment → Home exercise coaching → Collaborative follow-up planning.',
+          a: 'Your appointment follows 6 clear steps: Booking inquiry & referral check → Clinical & biomechanical assessment → Immediate targeted relief treatment → Home exercise coaching → Collaborative follow-up planning.',
         },
         {
           q: 'What are your clinic opening hours?',
-          a: 'We operate by appointment: Mon–Fri 12:00 PM – 9:00 PM and Saturday 10:00 AM – 3:00 PM (15:00). Sunday & Public Holiday hours: [To be confirmed by clinic]. Message us on WhatsApp anytime to check available slots.',
+          a: 'We operate by appointment: Mon–Fri 12:00 PM – 9:00 PM and Saturday 10:00 AM – 3:00 PM (15:00); closed on Sundays and Public Holidays. Message us on WhatsApp anytime to check available slots.',
         },
       ],
     },
     booking: {
-      chapter: '09 / Tsim Sha Tsui Clinic & Booking',
+      chapter: '07 / Tsim Sha Tsui Clinic & Booking',
       heading: 'Steps from K11 in TST,\neasy booking with our team.',
       subheading:
         'Located at 6/F, Yes & Right House, 1-3 Mody Road, Tsim Sha Tsui. Reach us via WhatsApp or phone to arrange your appointment without complicated online forms.',
@@ -1021,9 +1005,9 @@ export const COPY = {
       hoursRows: [
         { day: 'Monday – Friday', time: 'By Appointment · 12:00 PM – 9:00 PM' },
         { day: 'Saturday', time: 'By Appointment · 10:00 AM – 3:00 PM (15:00)' },
-        { day: 'Sunday & Public Holidays', time: '[To be confirmed by clinic]' },
+        { day: 'Sunday & Public Holidays', time: 'Closed' },
       ],
-      mapTitle: 'Clinic Location Map (Yes & Right House, 1-3 Mody Rd, TST)',
+      mapTitle: 'Yuitsu Spine & Sports Physiotherapy Centre Map (Yes & Right House, 1-3 Mody Rd, TST)',
       mapInteractEnable: 'Tap to Interact with Map',
       mapInteractHint: 'Scroll-safe mode enabled by default to avoid trapping page scrolling',
       mapInteractLock: 'Lock Map While Scrolling',
@@ -1033,9 +1017,9 @@ export const COPY = {
         title: 'Simple WhatsApp & Phone Booking',
         subtitle:
           'No automated intake forms. Message on WhatsApp or call our clinic directly to ask about fees, referrals, and available appointment slots.',
-        bookCta: 'Book Assessment on WhatsApp',
+        bookCta: 'Book via WhatsApp',
         bookMsg:
-          'Hello Yuitsu Physiotherapy! I would like to book an initial assessment. Could you share available appointment times?',
+          'Hello Yuitsu Physiotherapy! I would like to book an appointment. Could you share available times?',
         inquireMsg:
           'Hello Yuitsu Physiotherapy! I would like to inquire about fees ($1,200 Physio / $700 Sports Rehab) and referral letter requirements.',
         qrTitle: 'Scan to Follow Instagram',
@@ -1057,9 +1041,9 @@ export const COPY = {
             caption: 'Educational reels & updates',
           },
           facebook: {
-            name: 'Facebook Search',
+            name: 'Facebook',
             handle: 'Yuitsu Physio',
-            caption: 'Official Page URL [To be confirmed by clinic]',
+            caption: 'Official Facebook Page',
           },
         },
       },

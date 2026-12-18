@@ -121,7 +121,7 @@ export function PricingProcessSection({ lang }: PricingProcessSectionProps) {
           </div>
         </div>
 
-        {/* SUB-BLOCK B: 首次就診 7 步流程 */}
+        {/* SUB-BLOCK B: 首次就診 6 步流程 */}
         <div id="first-visit" data-scroll-anchor="true" className="pt-14 border-t border-white/[0.08]">
           <div className="max-w-3xl mb-10">
             <MaskedReveal>
@@ -139,7 +139,7 @@ export function PricingProcessSection({ lang }: PricingProcessSectionProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {firstVisit.steps.map((step, idx) => (
               <motion.div
                 key={step.num}

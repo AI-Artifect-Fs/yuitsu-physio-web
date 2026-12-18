@@ -32,7 +32,7 @@ const LEGAL_COPY: Record<
       sections: [
         {
           heading: '1. 一般資訊性質，不能取代專業評估',
-          body: '本網站載列之文字、超聲波影像示例、治療選項介紹及衛教資訊僅供公眾教育及認識診所服務之用，並不構成對任何個人傷病之臨床診斷、治療處方或療效保證。',
+          body: '本網站載列之文字、治療選項介紹及衛教資訊僅供公眾教育及認識診所服務之用，並不構成對任何個人傷病之臨床診斷、治療處方或療效保證。',
         },
         {
           heading: '2. 警示症狀與立即停止原則',
@@ -91,7 +91,7 @@ const LEGAL_COPY: Record<
       sections: [
         {
           heading: '1. Informational Use Only — Not a Substitute for Clinical Assessment',
-          body: 'All information, ultrasound sample imagery, treatment descriptions, and educational articles on this website are intended solely for general public education and service overview. They do not constitute medical diagnosis, individualized treatment advice, or any guarantee of outcomes.',
+          body: 'All information, treatment descriptions, and general educational content on this website are intended solely for public education and service overview. They do not constitute medical diagnosis, individualized treatment advice, or any guarantee of outcomes.',
         },
         {
           heading: '2. Stop & Seek Medical Attention for Warning Symptoms',
@@ -99,7 +99,7 @@ const LEGAL_COPY: Record<
         },
         {
           heading: '3. Referral Letters & In-Person Screening',
-          body: 'Physiotherapy treatment in Hong Kong generally requires a valid registered medical doctor referral letter. Final suitability for any modality or MSK ultrasound check is determined only after in-person screening.',
+          body: 'Physiotherapy treatment in Hong Kong generally requires a valid registered medical doctor referral letter. Final suitability for any modality or treatment is determined only after in-person screening.',
         },
       ],
     },

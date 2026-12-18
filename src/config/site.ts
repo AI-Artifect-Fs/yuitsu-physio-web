@@ -46,7 +46,7 @@ export function buildClinicStructuredData(canonicalUrl: string) {
       '@type': 'City',
       name: 'Hong Kong',
     },
-    // Only clinic-confirmed hours are listed; Sunday & public holidays remain pending clinic confirmation
+    // Clinic opening hours: Mon-Fri 12:00-21:00, Sat 10:00-15:00; closed Sundays & public holidays
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -61,6 +61,9 @@ export function buildClinicStructuredData(canonicalUrl: string) {
         closes: '15:00',
       },
     ],
-    sameAs: ['https://www.instagram.com/yuitsu_physio/'],
+    sameAs: [
+      'https://www.instagram.com/yuitsu_physio/',
+      'https://www.facebook.com/p/%E5%A4%95%E4%B8%80%E7%89%A9%E7%90%86%E6%B2%BB%E7%99%82-Yuitsu-Physio-100087416420884/',
+    ],
   }
 }

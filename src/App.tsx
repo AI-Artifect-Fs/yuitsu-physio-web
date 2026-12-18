@@ -16,11 +16,9 @@ import { trackClinicEvent } from './utils/analytics'
 import { Navbar } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
 import { PhilosophySection } from './components/PhilosophySection'
-import { UltrasoundSection } from './components/UltrasoundSection'
 import { SportsRehabSection } from './components/SportsRehabSection'
 import { TeamSection } from './components/TeamSection'
 import { PricingProcessSection } from './components/PricingProcessSection'
-import { KnowledgeSection } from './components/KnowledgeSection'
 import { EventsSection } from './components/EventsSection'
 import { InsuranceFaqSection } from './components/InsuranceFaqSection'
 import { BookingSection } from './components/BookingSection'
@@ -37,7 +35,7 @@ export function App() {
     document.documentElement.lang = lang === 'zh' ? 'zh-HK' : 'en'
     document.title =
       lang === 'zh'
-        ? '夕一脊椎及運動物理治療中心 | 尖沙咀物理治療・運動復康・肌肉骨骼超聲波評估'
+        ? '夕一脊椎及運動物理治療中心 | 尖沙咀物理治療・運動復康'
         : 'Yuitsu Spine & Sports Physiotherapy Centre | Tsim Sha Tsui Physiotherapy & Sports Rehab'
 
     const canonicalUrl = getRuntimeCanonicalUrl()
@@ -79,11 +77,9 @@ export function App() {
         <main>
           <HeroSection lang={lang} />
           <PhilosophySection lang={lang} />
-          <UltrasoundSection lang={lang} />
           <SportsRehabSection lang={lang} />
           <TeamSection lang={lang} />
           <PricingProcessSection lang={lang} />
-          <KnowledgeSection lang={lang} />
           <EventsSection lang={lang} />
           <InsuranceFaqSection lang={lang} />
           <BookingSection lang={lang} />
