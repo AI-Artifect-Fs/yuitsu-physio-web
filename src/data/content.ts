@@ -157,7 +157,7 @@ export const COPY = {
         '你好，我想查詢及預約夕一脊椎及運動物理治療中心的評估時段。',
       facts: [
         { label: '核心據點', value: '尖沙咀麼地道德拓大廈 6 樓全層' },
-        { label: '單次收費｜絕不收套票', value: '物理治療 $1,200｜運動復康 $700' },
+        { label: '單次收費標準', value: '物理治療 $1,200｜運動復康 $700' },
         { label: '主理團隊', value: '香港註冊物理及運動治療師團隊' },
       ],
     },
@@ -208,10 +208,10 @@ export const COPY = {
           imageCaption: '診所專屬運動復康空間｜結合治療與功能訓練',
         },
       ],
-      treatmentsEyebrow: 'TREATMENT MODALITIES · 8 項診所治療及評估選項',
+      treatmentsEyebrow: 'TREATMENT MODALITIES · 診所治療選項',
       treatmentsTitle: '因應個人評估狀況配搭合適治療方案',
       treatmentsSub:
-        '物理治療師會根據您的傷患階段及身體反應，靈活配搭以下治療或評估方法（超聲波評估與儀器治療不另收費）；實際選用項目須經現場專業判斷而定。',
+        '物理治療師會根據您的傷患階段及身體反應，靈活配搭以下治療方法（超聲波檢查與物理治療儀器均不另收費）；實際選用項目須經現場專業判斷而定。',
       suitableLabel: '適合情況',
       processLabel: '過程簡介',
       notesLabel: '注意事項',
@@ -259,28 +259,12 @@ export const COPY = {
           notes: '心臟起搏器配戴者、懷孕部位、金屬植入物周邊或感覺麻木皮膚須預先評估禁忌症；不另收費。',
         },
         {
-          id: 'msk-ultrasound',
+          id: 'exercise-rehab-home',
           num: '06',
-          title: '肌肉骨骼超聲波評估 MSK Ultrasound',
-          suitable: '懷疑淺層肌腱炎（如網球肘、肩旋轉肌）、韌帶扭傷、關節積液或滑囊腫脹。',
-          process: '於診所現場塗上耦合劑，以超聲波探頭即時在靜態及動態發力下掃描淺層軟組織映像。',
-          notes: '屬無輻射影像評估工具，旨在輔助觀察而非取代醫生診斷、X 光或 MRI；評估不另收費。',
-        },
-        {
-          id: 'exercise-rehab',
-          num: '07',
-          title: '個人化運動復康 Exercise Rehab',
-          suitable: '痛症初步受控後希望建立肌力保護、術後功能恢復或準備重返運動之人士。',
-          process: '於診所復康運動空間進行一對一阻力訓練、姿勢控制及專項動作矯正，並按進度調整負荷。',
-          notes: '須穿著舒適運動服及鞋履；如訓練期間出現尖銳刺痛、麻痺或無力感須即時停止並匯報。',
-        },
-        {
-          id: 'home-exercise',
-          num: '08',
-          title: '居家運動指導 Home Exercise',
-          suitable: '需要於兩次治療之間維持進度、調整日常辦公室姿勢或自主預防勞損的客人。',
-          process: '治療師現場示範及核對 2–4 個精簡動作的呼吸、姿勢與組數，確保能於家中安全重複。',
-          notes: '著重動作品質而非過度操練；如在家練習時痛感明顯加劇或出現新症狀，應即時停下並聯絡診所。',
+          title: '個人化運動復康及居家練習',
+          suitable: '痛症初步受控後希望建立肌力保護、術後功能恢復、準備重返運動，或需要於兩次治療之間維持進度之人士。',
+          process: '於診所復康運動空間進行一對一阻力與動作控制訓練，同時現場示範及核對 2–4 個精簡居家動作的呼吸、姿勢與組數，讓您安全銜接日常練習。',
+          notes: '著重動作品質而非過度操練；須穿著舒適運動服及鞋履，如訓練或居家練習期間出現尖銳刺痛、麻痺或無力感須即時停止並聯絡治療師。',
         },
       ],
     },
@@ -407,10 +391,10 @@ export const COPY = {
       ],
     },
     pricing: {
-      chapter: '05 / 收費、保險及首次就診流程',
-      heading: '收費清楚列明，\n絕不收套票。',
+      chapter: '05 / 收費標準及首次就診流程',
+      heading: '單次按節收費，\n清晰透明。',
       subheading:
-        '單次按節收費、明碼實價。治療前治療師會先清楚說明方案及預期安排，讓您安心專注於恢復過程。',
+        '單次按節收費、明碼實價。治療前治療師會先清楚說明評估安排與建議方案，讓您安心專注於恢復過程。',
       plans: [
         {
           id: 'physio',
@@ -424,8 +408,8 @@ export const COPY = {
           highlights: [
             '約 45–60 分鐘一對一專人跟進',
             '肌肉骨骼超聲波及物理治療儀器不另收費',
-            '單次收費，絕不收套票、絕不硬銷預繳療程',
-            '可提供香港註冊物理治療師正式收據作保險索償參考',
+            '單次收費，清晰列明每次療程安排',
+            '可提供香港註冊物理治療師正式收據',
           ],
           note: '須知：根據香港法例，接受物理治療一般需提供有效醫生轉介信（細節可先透過 WhatsApp 查詢）。',
         },
@@ -441,73 +425,34 @@ export const COPY = {
           highlights: [
             '約 45–60 分鐘診所專屬復康運動區訓練',
             '按肌力及功能進度與物理治療師協作調整負荷',
-            '單次收費，絕不收套票、按自身進度彈性預約',
+            '單次收費，按自身進度彈性預約',
             '結合功能性動作重建與日常居家動作編排',
           ],
-          note: '須知：本項目屬運動復康及功能性訓練；是否適用醫療保險報銷視乎個別保單條款或須經評估。',
+          note: '須知：本項目屬運動復康及功能性訓練；有關訓練安排歡迎預約前先透過 WhatsApp 查詢。',
         },
       ],
-      feeGuaranteesTitle: '收費原則及待確認項目說明',
+      feeGuaranteesTitle: '收費項目一覽',
       feeGuarantees: [
         { label: '物理治療（約 45–60 分鐘）', value: 'HK$1,200 / 次' },
         { label: '運動復康及功能性訓練（約 45–60 分鐘）', value: 'HK$700 / 次' },
         { label: '超聲波／物理儀器收費', value: '不另收費（已包含於合適療程內）' },
-        { label: '套票及預繳政策', value: '絕不收套票，只設單次透明收費' },
-        { label: '其他特殊項目或首次評估差額（如有）', value: '[待診所確認]' },
-        { label: '診所接受之付款方式（如現金／FPS／信用卡）', value: '[待診所確認]' },
-      ],
-    },
-    insurance: {
-      eyebrow: 'MEDICAL CARD & INSURANCE · 醫療卡與保險安排',
-      title: '分清三種醫療保障及索償方式',
-      sub: '為免出現誤解，以下清楚列出本診所在醫療卡直接結算、先付款後索償及正式收據三方面的安排；尚未確認之細則均已標明待診所確認。',
-      scenarios: [
-        {
-          num: '01',
-          badge: '直接結算安排',
-          title: '支援醫療卡／直接結算',
-          desc: '部分公司團保或醫療卡計劃容許診所直接向醫療機構或保險網絡核銷費用，客人一般只需按卡內條款支付自付額或差額。',
-          fields: [
-            { k: '現時支援保險公司／醫療網絡名單', v: '[待診所確認]（預約前可先發醫療卡樣式予姑娘核對）' },
-            { k: '醫療卡適用之自付額／預先授權要求', v: '[待診所確認]' },
-          ],
-        },
-        {
-          num: '02',
-          badge: '報銷索償模式',
-          title: '先付款後索償（Pay & Claim）',
-          desc: '如您的個人醫療保險、意外保或公司醫保不設醫療卡直接結算，可先於診所繳付單次費用，再憑正式收據及轉介信向保險公司申請報銷。',
-          fields: [
-            { k: '診所接受之付款方式', v: '[待診所確認]' },
-            { k: '轉介信要求及保單期限細節', v: '一般須配合有效西醫轉介信；個別保單對轉介日期或治療次數限制 [待診所確認]' },
-          ],
-        },
-        {
-          num: '03',
-          badge: '索償文件憑證',
-          title: '提供正式收據（Official Receipt）',
-          desc: '完成由香港註冊物理治療師主理之療程後，診所會發出蓋章及列明物理治療師姓名、註冊編號、治療日期與金額的正式收據供索償之用。',
-          fields: [
-            { k: '收據發出格式（紙本／電子 PDF）', v: '[待診所確認]' },
-            { k: '特殊保險申報表填寫或報告簽署收費（如適用）', v: '[待診所確認]' },
-          ],
-        },
+        { label: '收費模式', value: '單次按節收費，清晰透明' },
       ],
     },
     firstVisit: {
       eyebrow: 'FIRST VISIT JOURNEY · 首次就診流程',
       title: '由預約到跟進，首次到診 7 個清晰步驟',
-      sub: '診所由姑娘親自透過 WhatsApp／電話回覆預約，讓您在到診前已清楚收費、轉介要求及當日安排。',
+      sub: '透過 WhatsApp 或電話即可輕鬆查詢及預約，讓您在到診前已清楚收費、轉介要求及當日安排。',
       steps: [
         {
           num: '01',
           title: '查詢 / 預約',
-          desc: '透過 WhatsApp 或電話簡述不適部位與期望時段，由診所姑娘親自回覆並安排合適時間。',
+          desc: '透過 WhatsApp 或電話簡述不適部位與期望時段，即可為您安排合適時間。',
         },
         {
           num: '02',
           title: '確認是否需要轉介信',
-          desc: '按香港物理治療註冊要求，物理治療一般須持註冊西醫轉介信；如欲申請保險索償亦會先行提醒核對條款。',
+          desc: '按香港物理治療註冊要求，物理治療一般須持註冊西醫轉介信；預約前會先行提醒相關安排。',
         },
         {
           num: '03',
@@ -532,11 +477,9 @@ export const COPY = {
         {
           num: '07',
           title: '商討覆診安排',
-          desc: '按進度目標共同商討下次覆診時間或是否適合銜接運動復康訓練；單次收費，不設強制套票。',
+          desc: '按進度目標共同商討下次覆診時間或是否適合銜接運動復康訓練；單次收費，彈性安排。',
         },
       ],
-      policyLabel: '預約更改、遲到及取消政策',
-      policyValue: '[待診所確認]（請於預約時或改期前透過 WhatsApp 與診所姑娘聯絡確認最新安排）',
     },
     events: {
       chapter: '07 / 受邀訪問與活動花絮',
@@ -557,30 +500,30 @@ export const COPY = {
       chapter: '08 / 求診常見問題',
       heading: '求診前常見疑問，\n為您預先解答。',
       subheading:
-        '整理新症客人最常查詢的問題，包括轉介信規定、保險報銷、明確收費、首次到診流程及開放時段。',
+        '整理新症客人最常查詢的問題，包括轉介信規定、正式收據、明確收費、首次到診流程及開放時段。',
       quickAskTitle: '未找到您的問題？',
-      quickAskDesc: '歡迎直接 WhatsApp 聯絡我們，診所姑娘會親自解答並協助安排合適時段。',
-      quickAskCta: 'WhatsApp 查詢姑娘',
+      quickAskDesc: '歡迎直接 WhatsApp 聯絡我們查詢詳情及安排合適預約時段。',
+      quickAskCta: 'WhatsApp 查詢預約',
       items: [
         {
           q: '預約物理治療需要醫生轉介信嗎？',
-          a: '根據香港物理治療師註冊條例，接受物理治療一般需要註冊西醫簽發的有效轉介信；如預約「運動復康及功能性訓練」則可視乎個人情況與評估需要而定。具體轉介信適用日期或保險規定：[待診所確認]。如尚未持有轉介信，歡迎先透過 WhatsApp 聯絡診所姑娘查詢。',
+          a: '根據香港物理治療師註冊條例，接受物理治療一般需要註冊西醫簽發的有效轉介信；如預約「運動復康及功能性訓練」則可視乎個人情況與評估需要而定。具體轉介信適用日期：[待診所確認]。如尚未持有轉介信，歡迎先透過 WhatsApp 聯絡我們查詢。',
         },
         {
-          q: '診所的收費及治療時間是怎樣的？會推銷套票嗎？',
-          a: '我們採用明碼實價單次收費，絕不收套票：物理治療每次 HK$1,200、運動復康及功能性訓練每次 HK$700，治療或訓練時長均約 45–60 分鐘；過程中如臨床適用肌肉骨骼超聲波評估或物理治療儀器，均不另收費。其他特殊項目及付款方式（現金／FPS／信用卡等）：[待診所確認]。',
+          q: '診所的收費及治療時間是怎樣的？',
+          a: '我們採用明碼實價單次收費：物理治療每次 HK$1,200、運動復康及功能性訓練每次 HK$700，治療或訓練時長均約 45–60 分鐘；過程中如臨床適用肌肉骨骼超聲波評估或物理治療儀器，均不另收費。',
         },
         {
-          q: '可以用醫療卡或向個人／公司醫療保險索償嗎？',
-          a: '完成香港註冊物理治療師主理之療程後，我們會提供正式收據作保險索償參考；若屬公司醫療卡直接結算或「先付款後索償」，請留意支援的保險公司及醫療網絡名單現為 [待診所確認]，建議預約前傳送醫療卡或保單資訊予診所姑娘預先核對。',
+          q: '完成治療後會提供正式收據嗎？',
+          a: '會的。完成由香港註冊物理治療師主理之療程後，診所可提供列明治療師資料及日期的正式收據。',
         },
         {
           q: '首次就診大概要預留多少時間？流程包含甚麼？',
           a: '首次到診約預留 45–60 分鐘，流程順序為：查詢及確認轉介信 → 詳細問診與功能評估 → 按臨床需要配合肌肉骨骼超聲波檢查（不另收費） → 即時進行第一階段針對性治療 → 現場指導居家運動 → 商討後續覆診安排。',
         },
         {
-          q: '開放時間及預約後如需改期／取消點處理？',
-          a: '診所採用全預約制：星期一至五中午 12:00 – 晚上 9:00、星期六早上 10:00 – 下午 3:00（15:00），星期日及公眾假期開放時段：[待診所確認]。關於取消預約、遲到或更改時間政策現標註為 [待診所確認]，如需改期請盡早 WhatsApp 通知診所姑娘。',
+          q: '診所的開放時間是怎樣的？',
+          a: '診所採用全預約制：星期一至五中午 12:00 – 晚上 9:00、星期六早上 10:00 – 下午 3:00（15:00），星期日及公眾假期開放時段：[待診所確認]。歡迎隨時透過 WhatsApp 聯絡我們查詢及預約。',
         },
       ],
     },
@@ -588,7 +531,7 @@ export const COPY = {
       chapter: '09 / 尖沙咀據點與預約',
       heading: '尖沙咀麼地道據點，\n敬請預約評估。',
       subheading:
-        '位於尖沙咀核心地段 K11 Art Mall 旁（德拓大廈 6 樓全層）。只需透過 WhatsApp 或電話即可聯絡診所姑娘親自回覆及安排時段，不設繁複網上表單。',
+        '位於尖沙咀核心地段 K11 Art Mall 旁（德拓大廈 6 樓全層）。透過 WhatsApp 或電話即可輕鬆查詢及安排時段，無須填寫繁複網上表單。',
       badgeHours: '一至五 12–21｜六 10–15',
       addressLabel: '診所確實地址及交通',
       addressLine1: '九龍尖沙咀麼地道 1-3 號 德拓大廈 6 樓全層',
@@ -606,21 +549,21 @@ export const COPY = {
       mapsCta: '開啟 Google Maps 路線',
       directCard: {
         eyebrow: 'SIMPLE WHATSAPP & PHONE BOOKING',
-        title: '姑娘親自回覆・簡單預約',
+        title: '一鍵 WhatsApp 或電話預約',
         subtitle:
-          '我們不設繁複自動表單。直接發送 WhatsApp 或致電診所熱線，診所姑娘會親自了解您的情況、回覆轉介及收費疑問，並為您安排合適時段。',
+          '我們不設繁複自動表單。直接發送 WhatsApp 或致電診所熱線，即可了解收費、轉介安排及最新可預約時段。',
         bookCta: 'WhatsApp 立即預約評估',
         bookMsg:
           '你好！我想預約夕一脊椎及運動物理治療中心的評估，請問最近有哪些時段可安排？',
         inquireMsg:
-          '你好！我想向診所姑娘查詢收費（$1,200 物理治療 / $700 運動復康）、醫生轉介信及醫療卡／保險安排。',
+          '你好！我想查詢夕一物理治療的收費（$1,200 物理治療 / $700 運動復康）及醫生轉介信安排。',
         qrTitle: '掃描追蹤官方 Instagram',
         qrDesc: '瀏覽物理治療師及運動治療師日常復康短片與教學帖文',
         tiles: {
           whatsapp: {
             name: 'WhatsApp 查詢',
             handle: '+852 9454 9211',
-            caption: '收費・轉介・預約安排（姑娘親自回覆）',
+            caption: '收費・轉介・預約安排',
           },
           phone: {
             name: '致電診所熱線',
@@ -684,7 +627,7 @@ export const COPY = {
         'Hello Yuitsu Physiotherapy, I would like to inquire about booking an assessment.',
       facts: [
         { label: 'TST Location', value: '6/F, Yes & Right House, 1-3 Mody Rd' },
-        { label: 'Single-Session Fees · No Packages', value: 'Physio $1,200 · Sports Rehab $700' },
+        { label: 'Single-Session Fees', value: 'Physio $1,200 · Sports Rehab $700' },
         { label: 'Clinical Team', value: 'HK Registered Physio & Sports Therapists' },
       ],
     },
@@ -735,7 +678,7 @@ export const COPY = {
           imageCaption: 'Dedicated Clinic Rehabilitation Space · Therapy Meets Strength',
         },
       ],
-      treatmentsEyebrow: 'TREATMENT MODALITIES · 8 CLINICAL OPTIONS',
+      treatmentsEyebrow: 'TREATMENT MODALITIES · CLINICAL OPTIONS',
       treatmentsTitle: 'Tailored Treatment Options Based on Assessment',
       treatmentsSub:
         'Your practitioner selects and combines appropriate options below (MSK ultrasound & modalities carry no extra fee). Suitability is always confirmed after in-person clinical screening.',
@@ -786,28 +729,12 @@ export const COPY = {
           notes: 'Screened for contraindications such as pacemakers, pregnancy regions, metal implants, or impaired skin sensation.',
         },
         {
-          id: 'msk-ultrasound',
+          id: 'exercise-rehab-home',
           num: '06',
-          title: 'MSK Ultrasound Assessment',
-          suitable: 'Suspected superficial tendonitis (e.g., tennis elbow, rotator cuff), sprains, or joint effusion.',
-          process: 'On-site skin gel and probe scanning to observe superficial soft tissues at rest and during gentle motion.',
-          notes: 'Radiation-free observation tool only; does not replace physician diagnosis, X-ray, or MRI. Included at no extra charge.',
-        },
-        {
-          id: 'exercise-rehab',
-          num: '07',
-          title: 'Individualized Exercise Rehab',
-          suitable: 'Post-pain strengthening, posture & motor-control deficits, post-op recovery, or return to sport.',
-          process: 'One-on-one progressive resistance and movement-control coaching in our clinic rehab space.',
-          notes: 'Wear comfortable sportswear and trainers; stop immediately and notify your therapist if sharp pain or numbness occurs.',
-        },
-        {
-          id: 'home-exercise',
-          num: '08',
-          title: 'Home Exercise Guidance',
-          suitable: 'Maintaining progress between clinic visits and building sustainable daily movement habits.',
-          process: 'Live demonstration and form check of 2–4 manageable drills with clear tempo, sets, and safety cues.',
-          notes: 'Prioritize form over intensity; stop and message the clinic if pain noticeably escalates or new symptoms develop.',
+          title: 'Individualized Rehab & Home Practice',
+          suitable: 'Post-pain strengthening, posture & motor-control deficits, return to sport, and maintaining steady progress between clinic visits.',
+          process: 'One-on-one resistance and movement-control coaching in our studio, paired with live form checks of 2–4 manageable home drills.',
+          notes: 'Prioritize form over intensity; wear comfortable sportswear and stop immediately if sharp pain, numbness, or weakness develops.',
         },
       ],
     },
@@ -945,10 +872,10 @@ export const COPY = {
       ],
     },
     pricing: {
-      chapter: '05 / Fees, Insurance & First Visit Flow',
-      heading: 'Transparent single-session fees.\nNever any packages.',
+      chapter: '05 / Fees & First Visit Flow',
+      heading: 'Transparent single-session\nconsultation fees.',
       subheading:
-        'Clear pricing upfront with zero hard-selling or prepaid packages. Your therapist explains your plan and expected arrangement before every session.',
+        'Clear pay-per-visit pricing upfront. Your therapist explains your assessment plan and expected arrangement before every session.',
       plans: [
         {
           id: 'physio',
@@ -962,7 +889,7 @@ export const COPY = {
           highlights: [
             'Approx. 45–60 mins one-on-one session',
             'MSK ultrasound & physical modalities included at no extra fee',
-            'Pay-per-visit only — strictly no prepaid packages',
+            'Clear single-session pricing with transparent treatment scope',
             'Official HK Registered Physiotherapist receipt provided',
           ],
           note: 'Note: Physiotherapy in HK generally requires a valid registered medical doctor referral letter. Message us on WhatsApp with questions.',
@@ -979,73 +906,34 @@ export const COPY = {
           highlights: [
             'Approx. 45–60 mins in clinic rehab exercise space',
             'Graded progression coordinated with your physiotherapy plan',
-            'Pay-per-visit only — strictly no prepaid packages',
+            'Flexible single-session booking at your own pace',
             'Practical movement coaching & home program alignment',
           ],
-          note: 'Note: Coverage for sports rehabilitation & training varies by individual insurance policy terms.',
+          note: 'Note: Message us on WhatsApp beforehand if you would like to inquire about suitability for your training goals.',
         },
       ],
-      feeGuaranteesTitle: 'Confirmed Fees & Items Pending Clinic Confirmation',
+      feeGuaranteesTitle: 'Fee Overview',
       feeGuarantees: [
         { label: 'Physiotherapy (approx. 45–60 mins)', value: 'HK$1,200 / session' },
         { label: 'Sports Rehab & Functional Training (approx. 45–60 mins)', value: 'HK$700 / session' },
         { label: 'MSK Ultrasound & Modalities', value: 'No extra charge' },
-        { label: 'Prepaid Packages', value: 'Strictly no packages (pay-per-visit)' },
-        { label: 'Other Additional Items / Initial Assessment Diff (if any)', value: '[To be confirmed by clinic]' },
-        { label: 'Accepted Payment Methods (e.g. Cash / FPS / Card)', value: '[To be confirmed by clinic]' },
-      ],
-    },
-    insurance: {
-      eyebrow: 'MEDICAL CARD & INSURANCE · THREE CLEAR SCENARIOS',
-      title: 'Medical Cards, Claims & Official Receipts',
-      sub: 'Below we clearly distinguish direct-billing medical cards, pay-and-claim reimbursement, and official receipts. Unconfirmed operational details are explicitly marked.',
-      scenarios: [
-        {
-          num: '01',
-          badge: 'Direct Settlement',
-          title: 'Medical Card / Direct Billing',
-          desc: 'Selected corporate medical cards or panel plans allow direct settlement with the insurer/network, with patients paying only any applicable co-pay or balance.',
-          fields: [
-            { k: 'Supported Insurers / Medical Panel List', v: '[To be confirmed by clinic] (Send card details on WhatsApp prior to booking)' },
-            { k: 'Co-Pay / Pre-Authorization Requirements', v: '[To be confirmed by clinic]' },
-          ],
-        },
-        {
-          num: '02',
-          badge: 'Pay & Claim',
-          title: 'Pay First & Claim Reimbursement',
-          desc: 'For personal, accident, or corporate plans without direct billing, pay the single-session fee at the clinic and submit our official receipt plus referral letter to your insurer.',
-          fields: [
-            { k: 'Accepted Payment Methods', v: '[To be confirmed by clinic]' },
-            { k: 'Referral Letter & Policy Window Rules', v: 'Doctor referral generally needed; insurer validity details [To be confirmed by clinic]' },
-          ],
-        },
-        {
-          num: '03',
-          badge: 'Claim Documentation',
-          title: 'Official Receipt Provided',
-          desc: 'After sessions with a HK Registered Physiotherapist, an official stamped receipt showing practitioner registration number, treatment date, and fee is issued.',
-          fields: [
-            { k: 'Receipt Format (Paper / Digital PDF)', v: '[To be confirmed by clinic]' },
-            { k: 'Insurance Claim Form / Report Signing Fee (if any)', v: '[To be confirmed by clinic]' },
-          ],
-        },
+        { label: 'Billing Structure', value: 'Clear pay-per-visit pricing' },
       ],
     },
     firstVisit: {
       eyebrow: 'FIRST VISIT JOURNEY · 7 CLEAR STEPS',
       title: 'What to Expect on Your First Visit',
-      sub: 'Our clinic receptionist replies personally on WhatsApp or phone to confirm appointment times, fees, and referral details before you arrive.',
+      sub: 'Book easily via WhatsApp or phone so you know the exact fees, referral guidelines, and session plan before arriving.',
       steps: [
         {
           num: '01',
           title: 'Inquiry & Booking',
-          desc: 'Message us on WhatsApp or call; clinic staff reply personally to schedule your preferred time.',
+          desc: 'Message us on WhatsApp or call with your symptoms and preferred times to arrange an appointment.',
         },
         {
           num: '02',
           title: 'Referral Letter Check',
-          desc: 'Confirm whether a registered doctor referral letter is needed under HK rules or for your insurance claim.',
+          desc: 'Confirm whether a registered doctor referral letter is needed under Hong Kong physiotherapy regulations.',
         },
         {
           num: '03',
@@ -1070,11 +958,9 @@ export const COPY = {
         {
           num: '07',
           title: 'Follow-Up Plan',
-          desc: 'Discuss next review timing or transition into Sports Rehab ($700); pay-per-visit with no packages.',
+          desc: 'Discuss next review timing or transition into Sports Rehab ($700) on a flexible pay-per-visit basis.',
         },
       ],
-      policyLabel: 'Cancellation, Late Arrival & Rescheduling Policy',
-      policyValue: '[To be confirmed by clinic] — Please notify clinic staff via WhatsApp ahead of time if you need to reschedule.',
     },
     events: {
       chapter: '07 / Media Interviews & Field Highlights',
@@ -1095,30 +981,30 @@ export const COPY = {
       chapter: '08 / Frequently Asked Questions',
       heading: 'Clear answers before\nyour first appointment.',
       subheading:
-        'Everything new patients ask most—from Hong Kong doctor referrals and medical insurance receipts to confirmed single-session fees.',
+        'Everything new patients ask most—from Hong Kong doctor referrals and official receipts to confirmed single-session fees.',
       quickAskTitle: 'Have a specific question?',
-      quickAskDesc: 'Message our clinic receptionist directly on WhatsApp for personal assistance before booking.',
-      quickAskCta: 'WhatsApp Clinic Staff',
+      quickAskDesc: 'Message us directly on WhatsApp to ask questions and arrange an appointment time.',
+      quickAskCta: 'WhatsApp Us',
       items: [
         {
           q: 'Do I need a doctor’s referral letter for physiotherapy in Hong Kong?',
           a: 'Under Hong Kong physiotherapy registration rules, a valid referral letter from a registered medical practitioner is generally required for physiotherapy (requirements for Sports Rehab & Functional Training may vary). Specific validity details: [To be confirmed by clinic]. Message us on WhatsApp if you need guidance before booking.',
         },
         {
-          q: 'What are your treatment fees and session duration? Do you sell packages?',
-          a: 'We charge strictly per visit with zero packages: Physiotherapy is HK$1,200 per session and Sports Rehab & Functional Training is HK$700 per session, each lasting approx. 45–60 minutes. MSK ultrasound imaging and electro-physical modalities carry no extra fee. Accepted payment methods & any special-item fees: [To be confirmed by clinic].',
+          q: 'What are your treatment fees and session duration?',
+          a: 'We charge clear single-session fees: Physiotherapy is HK$1,200 per session and Sports Rehab & Functional Training is HK$700 per session, each lasting approx. 45–60 minutes. MSK ultrasound imaging and electro-physical modalities carry no extra fee.',
         },
         {
-          q: 'Do you accept medical cards or issue receipts for insurance claims?',
-          a: 'Yes—official receipts issued by HK Registered Physiotherapists are provided for reimbursement claims. For direct-billing medical cards, our confirmed list of supported insurers/panels is [To be confirmed by clinic]; send us your card on WhatsApp before visiting so our receptionist can check for you.',
+          q: 'Are official receipts issued after treatment?',
+          a: 'Yes. Official receipts bearing our HK Registered Physiotherapist details and treatment date are provided upon completion of physiotherapy sessions.',
         },
         {
           q: 'What happens during my first 45–60 minute visit?',
           a: 'Your appointment follows 7 clear steps: Booking inquiry & referral check → Clinical & biomechanical assessment → MSK Ultrasound if clinically indicated (no extra fee) → Immediate targeted relief treatment → Home exercise coaching → Collaborative follow-up planning.',
         },
         {
-          q: 'What are your hours and rescheduling/cancellation policy?',
-          a: 'We operate by appointment: Mon–Fri 12:00 PM – 9:00 PM and Saturday 10:00 AM – 3:00 PM (15:00). Sunday & Public Holiday hours: [To be confirmed by clinic]. Cancellation, late arrival, and rescheduling policy: [To be confirmed by clinic].',
+          q: 'What are your clinic opening hours?',
+          a: 'We operate by appointment: Mon–Fri 12:00 PM – 9:00 PM and Saturday 10:00 AM – 3:00 PM (15:00). Sunday & Public Holiday hours: [To be confirmed by clinic]. Message us on WhatsApp anytime to check available slots.',
         },
       ],
     },
@@ -1126,7 +1012,7 @@ export const COPY = {
       chapter: '09 / Tsim Sha Tsui Clinic & Booking',
       heading: 'Steps from K11 in TST,\neasy booking with our team.',
       subheading:
-        'Located at 6/F, Yes & Right House, 1-3 Mody Road, Tsim Sha Tsui. Reach us via WhatsApp or phone—clinic staff reply personally without complicated online booking forms.',
+        'Located at 6/F, Yes & Right House, 1-3 Mody Road, Tsim Sha Tsui. Reach us via WhatsApp or phone to arrange your appointment without complicated online forms.',
       badgeHours: 'Mon–Fri 12–21 · Sat 10–15',
       addressLabel: 'Exact Clinic Address & Transit',
       addressLine1: '6/F, Yes & Right House, 1-3 Mody Road, Tsim Sha Tsui',
@@ -1144,21 +1030,21 @@ export const COPY = {
       mapsCta: 'Open Google Maps Directions',
       directCard: {
         eyebrow: 'SIMPLE WHATSAPP & PHONE BOOKING',
-        title: 'Personal Receptionist Reply · Simple Booking',
+        title: 'Simple WhatsApp & Phone Booking',
         subtitle:
-          'No automated intake forms. Message on WhatsApp or call our clinic directly—our receptionist answers personally regarding fees, referrals, and available slots.',
+          'No automated intake forms. Message on WhatsApp or call our clinic directly to ask about fees, referrals, and available appointment slots.',
         bookCta: 'Book Assessment on WhatsApp',
         bookMsg:
           'Hello Yuitsu Physiotherapy! I would like to book an initial assessment. Could you share available appointment times?',
         inquireMsg:
-          'Hello Yuitsu Physiotherapy! I would like to inquire about fees ($1,200 Physio / $700 Sports Rehab), referral letters, and medical card/insurance coverage.',
+          'Hello Yuitsu Physiotherapy! I would like to inquire about fees ($1,200 Physio / $700 Sports Rehab) and referral letter requirements.',
         qrTitle: 'Scan to Follow Instagram',
         qrDesc: 'Rehab exercise insights, MSK case notes & clinic updates',
         tiles: {
           whatsapp: {
             name: 'WhatsApp Inquiry',
             handle: '+852 9454 9211',
-            caption: 'Fees · Referrals · Staff reply personally',
+            caption: 'Fees · Referrals · Booking inquiries',
           },
           phone: {
             name: 'Call Clinic Hotline',

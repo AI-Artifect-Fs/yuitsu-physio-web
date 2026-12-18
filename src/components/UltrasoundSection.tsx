@@ -12,15 +12,10 @@ import {
   useSpring,
   useInView,
 } from 'framer-motion'
-import { MoveVertical, Check } from 'lucide-react'
+import { MoveVertical } from 'lucide-react'
 import { IMAGES } from '../assets'
 import { COPY, type Lang } from '../data/content'
-import {
-  SectionHeader,
-  SpotlightCard,
-  MaskedReveal,
-  APPLE_EASE,
-} from './MotionPrimitives'
+import { SectionHeader, APPLE_EASE } from './MotionPrimitives'
 
 interface UltrasoundSectionProps {
   lang: Lang
@@ -400,56 +395,8 @@ export function UltrasoundSection({ lang }: UltrasoundSectionProps) {
           </motion.div>
         </div>
 
-        {/* MSK Diagnostic Ultrasound vs Therapeutic Electro-Ultrasound Comparison */}
-        <div className="mt-14 pt-12 border-t border-white/[0.08]">
-          <MaskedReveal>
-            <h3 className="text-[22px] sm:text-[26px] font-bold text-[#F5F5F7] mb-6">
-              {t.diffTitle}
-            </h3>
-          </MaskedReveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {([t.comparison.msk, t.comparison.therapeutic] as const).map((col, idx) => (
-              <SpotlightCard
-                key={col.title}
-                className={`surface-card rounded-[28px] p-6 sm:p-7 ${
-                  idx === 0 ? 'border-[#FDBB41]/30' : ''
-                }`}
-              >
-                <div className="relative z-20 space-y-4">
-                  <span
-                    className={`inline-block font-mono-tech text-[11px] tracking-[0.14em] uppercase px-3 py-1 rounded-full border ${
-                      idx === 0
-                        ? 'bg-[#FDBB41]/15 text-[#FDBB41] border-[#FDBB41]/35'
-                        : 'bg-white/[0.05] text-[#C8C8D0] border-white/[0.12]'
-                    }`}
-                  >
-                    {col.badge}
-                  </span>
-                  <h4 className="text-[19px] sm:text-[21px] font-bold text-[#F5F5F7]">
-                    {col.title}
-                  </h4>
-                  <ul className="space-y-2.5 pt-2 border-t border-white/[0.07]">
-                    {col.points.map((pt) => (
-                      <li
-                        key={pt}
-                        className="flex items-start gap-2.5 text-[14px] text-[#E4E4E7] leading-relaxed"
-                      >
-                        <span className="mt-1 flex-shrink-0 w-4 h-4 rounded-full bg-[#FDBB41]/15 flex items-center justify-center">
-                          <Check className="w-2.5 h-2.5 text-[#FDBB41]" strokeWidth={3} />
-                        </span>
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </SpotlightCard>
-            ))}
-          </div>
-        </div>
-
         {/* 3 Balanced Clinical Guidance Columns: Helpful Cases / Not Needed / Limitations */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 mt-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 mt-14 pt-6">
           {t.guidanceCards.map((block, idx) => (
             <motion.div
               key={block.num}
