@@ -180,40 +180,60 @@ async function fetchPageMetadata(targetUrl) {
   return best
 }
 
-async function downloadCoverImage(imageUrl, fileBaseName) {
-  if (!imageUrl || !/^https?:\/\//i.test(imageUrl)) return ''
-  try {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 12000)
-    const res = await fetch(imageUrl, {
-      redirect: 'follow',
-      signal: controller.signal,
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
-      },
-    })
-    clearTimeout(timer)
-    if (!res.ok) return ''
+function expandCoverCandidates(imageUrl) {
+  if (!imageUrl || !/^https?:\/\//i.test(imageUrl)) return []
+  const driveIdMatch =
+    imageUrl.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
+    imageUrl.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/i) ||
+    imageUrl.match(/drive\.google\.com\/uc\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/i)
 
-    const contentType = (res.headers.get('content-type') || '').toLowerCase()
-    if (!contentType.startsWith('image/')) return ''
-
-    let ext = 'jpg'
-    if (contentType.includes('png')) ext = 'png'
-    else if (contentType.includes('webp')) ext = 'webp'
-    else if (contentType.includes('jpeg') || contentType.includes('jpg')) ext = 'jpg'
-
-    const buf = Buffer.from(await res.arrayBuffer())
-    if (buf.length < 1500) return '' // Skip tiny tracking pixels
-
-    await mkdir(COVERS_DIR, { recursive: true })
-    const filename = `${fileBaseName}.${ext}`
-    await writeFile(resolve(COVERS_DIR, filename), buf)
-    return `./media-covers/${filename}`
-  } catch {
-    return ''
+  if (driveIdMatch?.[1]) {
+    const id = driveIdMatch[1]
+    return [
+      `https://drive.google.com/uc?export=download&id=${id}`,
+      `https://lh3.googleusercontent.com/d/${id}=w1600`,
+    ]
   }
+  return [imageUrl]
+}
+
+async function downloadCoverImage(imageUrl, fileBaseName) {
+  const candidates = expandCoverCandidates(imageUrl)
+  for (const candidate of candidates) {
+    try {
+      const controller = new AbortController()
+      const timer = setTimeout(() => controller.abort(), 12000)
+      const res = await fetch(candidate, {
+        redirect: 'follow',
+        signal: controller.signal,
+        headers: {
+          'User-Agent':
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+        },
+      })
+      clearTimeout(timer)
+      if (!res.ok) continue
+
+      const contentType = (res.headers.get('content-type') || '').toLowerCase()
+      if (!contentType.startsWith('image/')) continue
+
+      let ext = 'jpg'
+      if (contentType.includes('png')) ext = 'png'
+      else if (contentType.includes('webp')) ext = 'webp'
+      else if (contentType.includes('jpeg') || contentType.includes('jpg')) ext = 'jpg'
+
+      const buf = Buffer.from(await res.arrayBuffer())
+      if (buf.length < 1500) continue // Skip tiny tracking pixels
+
+      await mkdir(COVERS_DIR, { recursive: true })
+      const filename = `${fileBaseName}.${ext}`
+      await writeFile(resolve(COVERS_DIR, filename), buf)
+      return `./media-covers/${filename}`
+    } catch {
+      // Try next candidate
+    }
+  }
+  return ''
 }
 
 function classifyType(rawType, url) {
