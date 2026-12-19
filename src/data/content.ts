@@ -135,7 +135,7 @@ export const COPY = {
       { id: 'team', label: '醫療團隊' },
       { id: 'pricing', label: '收費與流程' },
       { id: 'events', label: '訪問與花絮' },
-      { id: 'booking', label: '預約及地址' },
+      { id: 'booking', label: '聯絡我們' },
     ],
     navCta: 'WhatsApp 預約',
     navCtaShort: '預約',
@@ -519,8 +519,8 @@ export const COPY = {
       ],
     },
     booking: {
-      chapter: '07 / 尖沙咀據點與預約',
-      heading: '尖沙咀麼地道據點，\n歡迎查詢及預約。',
+      chapter: '07 / 預約及聯絡我們',
+      heading: '預約及聯絡我們，\n尖沙咀麼地道 K11 旁。',
       subheading:
         '位於尖沙咀核心地段 K11 Art Mall 旁（德拓大廈 6 樓全層）。透過 WhatsApp 或電話即可輕鬆查詢及安排時段，無須填寫繁複網上表單。',
       badgeHours: '一至五 12–21｜六 10–15',
@@ -597,7 +597,7 @@ export const COPY = {
       { id: 'team', label: 'Team' },
       { id: 'pricing', label: 'Fees & Flow' },
       { id: 'events', label: 'Media' },
-      { id: 'booking', label: 'Book & Map' },
+      { id: 'booking', label: 'Contact Us' },
     ],
     navCta: 'Book via WhatsApp',
     navCtaShort: 'Book',
@@ -993,8 +993,8 @@ export const COPY = {
       ],
     },
     booking: {
-      chapter: '07 / Tsim Sha Tsui Clinic & Booking',
-      heading: 'Steps from K11 in TST,\neasy booking with our team.',
+      chapter: '07 / Booking & Contact',
+      heading: 'Booking & Contact,\nnext to K11 on Mody Road, TST.',
       subheading:
         'Located at 6/F, Yes & Right House, 1-3 Mody Road, Tsim Sha Tsui. Reach us via WhatsApp or phone to arrange your appointment without complicated online forms.',
       badgeHours: 'Mon–Fri 12–21 · Sat 10–15',
